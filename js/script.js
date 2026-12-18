@@ -1,105 +1,9 @@
 // ==========================================
-// BASE DE DONNÉES DES PERSONNAGES
-// ==========================================
-
-const defaultCharacters = [
-
-    {
-        name: "Raika",
-        image: "images/personnages/raika.png",
-        color: "#2276ac",
-        symbol: "雷"
-    },
-    {
-        name: "Raika - Foudre",
-        image: "images/personnages/raika-foudre.png",
-        color: "#4938aa",
-        symbol: "雷"
-    },
-    {
-        name: "Kaze",
-        image: "images/personnages/kaze.png",
-        color: "#bc421a",
-        symbol: "風"
-    },
-    {
-        name: "Kaze - Éveil",
-        image: "images/personnages/kaze-eveil.png",
-        color: "#ec681e",
-        symbol: "炎"
-    },
-    {
-        name: "Yuzu",
-        image: "images/personnages/yuzu.png",
-        color: "#bc4581",
-        symbol: "花"
-    },
-    {
-        name: "Gen",
-        image: "images/personnages/gen.png",
-        color: "#756143",
-        symbol: "山"
-    },
-    {
-        name: "Shin",
-        image: "images/personnages/shin.png",
-        color: "#247143",
-        symbol: "木"
-    },
-    {
-        name: "Mika",
-        image: "images/personnages/mika.png",
-        color: "#683c91",
-        symbol: "月"
-    },
-    {
-        name: "Ryu",
-        image: "images/personnages/ryu.png",
-        color: "#ab3022",
-        symbol: "龍"
-    },
-    {
-        name: "Aoi",
-        image: "images/personnages/aoi.png",
-        color: "#2663a1",
-        symbol: "水"
-    },
-    {
-        name: "Tora",
-        image: "images/personnages/tora.png",
-        color: "#ac721e",
-        symbol: "虎"
-    },
-    {
-        name: "Sora",
-        image: "images/personnages/sora.png",
-        color: "#675498",
-        symbol: "空"
-    },
-    {
-        name: "Kuro",
-        image: "images/personnages/kuro.png",
-        color: "#252139",
-        symbol: "影"
-    },
-    {
-        name: "Nao",
-        image: "images/personnages/nao.png",
-        color: "#197e89",
-        symbol: "海"
-    }
-
-];
-
-// ==========================================
 // CONSTANTES
 // ==========================================
 
 const INITIAL_BUDGET = 500;
 const TEAM_SIZE = 5;
-const EVENT_CHANCE = 0.30;
-
-// Probabilités de rareté
 
 const RARITY_WEIGHTS = [40, 30, 18, 10, 2];
 
@@ -119,6 +23,13 @@ const RARITY_COLORS = [
     "#ff4848"
 ];
 
+const colors = [
+    "red",
+    "blue",
+    "green",
+    "purple"
+];
+
 // ==========================================
 // VARIABLES GLOBALES
 // ==========================================
@@ -128,13 +39,16 @@ let characters = [...defaultCharacters];
 let players = [];
 let deck = [];
 
+let playerCount = 2;
+
 let currentCharacter = null;
 
 let starter = 0;
 let currentPlayer = 0;
-let highestBidder = null;
 
+let highestBidder = null;
 let currentBid = 0;
+
 let round = 1;
 
 let bonusEnabled = false;
@@ -152,6 +66,10 @@ let revealed = false;
 let choosing = false;
 let opening = false;
 
+// Joueurs ayant abandonné la manche
+
+const passed = new Set();
+
 // ==========================================
 // FONCTIONS UTILITAIRES
 // ==========================================
@@ -159,34 +77,24 @@ let opening = false;
 const $ = id => document.getElementById(id);
 
 function write(id, value) {
-
     $(id).textContent = value;
 }
 
 function randomElement(array) {
-
     return array[
         Math.floor(Math.random() * array.length)
         ];
 }
 
 function activeScreen(id) {
-
     return $(id).classList.contains("active");
 }
 
 function getPlayer() {
-
     return players[currentPlayer];
 }
 
-function getOpponent() {
-
-    return players[1 - currentPlayer];
-}
-
 function remainingPlaces(player) {
-
     return TEAM_SIZE - player.team.length;
 }
 
@@ -198,13 +106,106 @@ function availableMoney(player) {
     );
 }
 
+function activePlayers() {
+
+    return players.filter(player =>
+        remainingPlaces(player) > 0
+    );
+}
+
 // ==========================================
-// NAVIGATION ENTRE LES ÉCRANS
+// NOMBRE DE JOUEURS
+// ==========================================
+
+function setCount(count) {
+
+    if (![2, 3, 4].includes(count)) return;
+
+    playerCount = count;
+
+    document
+        .querySelectorAll(".modes button")
+        .forEach((button, index) => {
+
+            button.setAttribute(
+                "aria-pressed",
+                String(index + 2 === count)
+            );
+
+        });
+
+    for (let i = 1; i <= 4; i++) {
+
+        const input = $("player" + i);
+
+        input.parentElement.hidden = i > count;
+
+        input.disabled = i > count;
+
+        input.setAttribute(
+            "aria-label",
+            input.placeholder
+        );
+    }
+
+    write("setupError", "");
+
+    updateCharacterCount();
+}
+
+// ==========================================
+// RECHERCHE DU JOUEUR SUIVANT
+// ==========================================
+
+function nextIndex(after, eligible) {
+
+    for (
+        let offset = 1;
+        offset < players.length;
+        offset++
+    ) {
+
+        const index =
+            (after + offset) % players.length;
+
+        if (
+            remainingPlaces(players[index]) > 0 &&
+            eligible(index)
+        ) {
+            return index;
+        }
+    }
+
+    return null;
+}
+
+// ==========================================
+// MESSAGE DE CONFIDENTIALITÉ
+// ==========================================
+
+function privacy(player) {
+
+    const others = players
+        .filter(p => p !== player)
+        .map(p => p.name);
+
+    if (others.length === 1) {
+
+        return others[0] +
+            ", détourne le regard !";
+    }
+
+    return "Les autres, détournez le regard !";
+}
+
+// ==========================================
+// NAVIGATION
 // ==========================================
 
 function showScreen(screenId) {
 
-    document.querySelectorAll(".screen")
+    document
+        .querySelectorAll(".screen")
         .forEach(screen => {
 
             screen.classList.remove("active");
@@ -217,7 +218,7 @@ function showScreen(screenId) {
 }
 
 // ==========================================
-// ANIMATION DES FEUILLES
+// FEUILLES ANIMÉES
 // ==========================================
 
 function createLeaves() {
@@ -226,7 +227,8 @@ function createLeaves() {
 
     for (let i = 0; i < 15; i++) {
 
-        const leaf = document.createElement("div");
+        const leaf =
+            document.createElement("div");
 
         leaf.className = "leaf";
 
@@ -249,14 +251,17 @@ function createLeaves() {
 createLeaves();
 
 // ==========================================
-// IMPORTATION DES PERSONNAGES
+// GESTION DES PERSONNAGES
 // ==========================================
 
 function updateCharacterCount() {
 
     write(
         "characterCount",
-        characters.length + " cartes disponibles"
+        characters.length +
+        " cartes disponibles • " +
+        playerCount * TEAM_SIZE +
+        " minimum"
     );
 }
 
@@ -271,51 +276,68 @@ function releaseImages() {
     });
 }
 
-$("characterImport").addEventListener("change", event => {
+// ==========================================
+// IMPORTATION MANUELLE
+// ==========================================
 
-    const files = Array.from(event.target.files)
-        .filter(file =>
-            [
+$("characterImport").addEventListener(
+    "change",
+    event => {
+
+        const files = Array
+            .from(event.target.files)
+            .filter(file => [
+
                 "image/png",
                 "image/jpeg",
                 "image/webp"
-            ].includes(file.type)
-        );
 
-    if (files.length === 0) return;
+            ].includes(file.type));
 
-    releaseImages();
+        if (files.length === 0) return;
 
-    characters = files.map(file => {
+        releaseImages();
 
-        return {
+        characters = files.map(file => {
 
-            name: file.name
-                .replace(/\.[^/.]+$/, "")
-                .replaceAll("_", " "),
+            return {
 
-            image: URL.createObjectURL(file),
+                name: file.name
+                    .replace(/\.[^/.]+$/, "")
+                    .replace(/[-_]/g, " "),
 
-            color: "#26345b",
+                image: URL.createObjectURL(file),
 
-            symbol: "忍"
-        };
-    });
+                color: "#26345b",
 
-    updateCharacterCount();
+                symbol: "忍"
+            };
+        });
 
-    if (characters.length < TEAM_SIZE * 2) {
+        updateCharacterCount();
 
-        write(
-            "setupError",
-            "Importe au minimum 10 personnages."
-        );
+        if (
+            characters.length <
+            TEAM_SIZE * playerCount
+        ) {
 
-    } else {
+            write(
+                "setupError",
+                "Importe au minimum " +
+                TEAM_SIZE * playerCount +
+                " personnages."
+            );
 
-        write("setupError", "");
+        } else {
+
+            write("setupError", "");
+        }
     }
-});
+);
+
+// ==========================================
+// RÉINITIALISATION
+// ==========================================
 
 function resetCharacters() {
 
@@ -330,17 +352,21 @@ function resetCharacters() {
     updateCharacterCount();
 }
 
-updateCharacterCount();
+setCount(2);
 
 // ==========================================
-// MÉLANGE DES PERSONNAGES
+// MÉLANGE DES CARTES
 // ==========================================
 
 function shuffle(array) {
 
     const result = [...array];
 
-    for (let i = result.length - 1; i > 0; i--) {
+    for (
+        let i = result.length - 1;
+        i > 0;
+        i--
+    ) {
 
         const j = Math.floor(
             Math.random() * (i + 1)
@@ -367,17 +393,15 @@ function createPlayer(name) {
 
         team: [],
 
-        // Inventaire des techniques
-
         inventory: [],
 
-        // Bonus actifs
+        // BONUS
 
         shield: false,
         doubleBonus: false,
         discount: false,
 
-        // Malus actifs
+        // MALUS
 
         curse: false,
         blind: 0,
@@ -386,7 +410,7 @@ function createPlayer(name) {
         cap: false,
         genjutsu: false,
 
-        // Dernière perte financière
+        // HISTORIQUE FINANCIER
 
         lastLoss: 0
     };
@@ -398,23 +422,39 @@ function createPlayer(name) {
 
 function startGame() {
 
-    const name1 = $("player1").value.trim();
-
-    const name2 = $("player2").value.trim();
-
     write("setupError", "");
 
-    if (!name1 || !name2) {
+    const names = Array.from(
+
+        {length: playerCount},
+
+        (_, index) =>
+            $("player" + (index + 1))
+                .value.trim()
+    );
+
+    // Vérification des prénoms
+
+    if (names.some(name => !name)) {
 
         write(
             "setupError",
-            "Indique le nom des deux joueurs."
+            "Indique le prénom de chaque joueur."
         );
 
         return;
     }
 
-    if (name1.toLowerCase() === name2.toLowerCase()) {
+    // Vérification des doublons
+
+    const uniqueNames = new Set(
+
+        names.map(name =>
+            name.normalize().toLowerCase()
+        )
+    );
+
+    if (uniqueNames.size !== playerCount) {
 
         write(
             "setupError",
@@ -424,31 +464,54 @@ function startGame() {
         return;
     }
 
-    if (characters.length < TEAM_SIZE * 2) {
+    // Vérification du nombre de cartes
+
+    const required = TEAM_SIZE * playerCount;
+
+    if (characters.length < required) {
 
         write(
             "setupError",
-            "Il faut au minimum 10 personnages."
+            "Il faut au minimum " +
+            required +
+            " personnages."
         );
 
         return;
     }
 
-    players = [
+    // Création des joueurs
 
-        createPlayer(name1),
+    players = names.map(createPlayer);
 
-        createPlayer(name2)
+    // Adaptation de l'affichage
 
-    ];
+    $("scoreboard").classList.toggle(
+        "trio",
+        playerCount === 3
+    );
+
+    $("finalTeams").classList.toggle(
+        "trio",
+        playerCount === 3
+    );
+
+    // Paramètres
 
     bonusEnabled = $("bonus").checked;
-
     malusEnabled = $("malus").checked;
+
+    // Mélange des personnages
 
     deck = shuffle(characters);
 
-    starter = Math.floor(Math.random() * 2);
+    // Premier joueur aléatoire
+
+    starter = Math.floor(
+        Math.random() * players.length
+    );
+
+    // Réinitialisation
 
     round = 1;
 
@@ -464,8 +527,9 @@ function startGame() {
 
     eventHistory = [];
 
-    $("finalTeams").replaceChildren();
+    passed.clear();
 
+    $("finalTeams").replaceChildren();
     $("eventHistory").replaceChildren();
 
     $("eventHistoryPanel").hidden = true;
@@ -479,12 +543,17 @@ function startGame() {
 
 function prepareRound() {
 
-    if (deck.length === 0) {
+    if (
+        deck.length === 0 ||
+        activePlayers().length <= 1
+    ) {
 
         finishGame();
 
         return;
     }
+
+    passed.clear();
 
     currentCharacter = deck.pop();
 
@@ -507,10 +576,7 @@ function showTransition() {
 
     const player = getPlayer();
 
-    const opponent = getOpponent();
-
     $("cardContainer").replaceChildren();
-
     $("revealedCard").replaceChildren();
 
     write(
@@ -525,7 +591,7 @@ function showTransition() {
 
     write(
         "transitionMessage",
-        opponent.name + ", détourne le regard !"
+        privacy(player)
     );
 
     write(
@@ -539,25 +605,30 @@ function showTransition() {
 }
 
 // ==========================================
-// CRÉATION DE L'IMAGE D'UN PERSONNAGE
+// CRÉATION D'UNE IMAGE
 // ==========================================
 
 function createCharacterImage(character) {
 
-    const image = document.createElement("img");
+    const image =
+        document.createElement("img");
 
     image.alt = character.name;
 
     image.onerror = () => {
 
-        const fallback = document.createElement("div");
+        const fallback =
+            document.createElement("div");
 
-        fallback.className = "character-fallback";
+        fallback.className =
+            "character-fallback";
 
         fallback.style.background =
-            `radial-gradient(circle,
-            ${character.color},
-            #10162e)`;
+            `radial-gradient(
+                circle,
+                ${character.color || "#26345b"},
+                #10162e
+            )`;
 
         fallback.textContent =
             character.symbol || "忍";
@@ -571,24 +642,31 @@ function createCharacterImage(character) {
 }
 
 // ==========================================
-// AFFICHAGE D'UNE CARTE
+// AFFICHAGE DES CARTES
 // ==========================================
 
-function displayCard(containerId, hidden = false) {
+function displayCard(
+    containerId,
+    hidden = false
+) {
 
     const container = $(containerId);
 
     container.replaceChildren();
 
-    const card = document.createElement("div");
+    const card =
+        document.createElement("div");
 
     card.className = "card";
+
+    // Carte cachée
 
     if (hidden) {
 
         card.classList.add("mystery");
 
-        const question = document.createElement("span");
+        const question =
+            document.createElement("span");
 
         question.textContent = "?";
 
@@ -596,10 +674,13 @@ function displayCard(containerId, hidden = false) {
 
     } else {
 
+        // Carte visible
+
         const image =
             createCharacterImage(currentCharacter);
 
-        const name = document.createElement("div");
+        const name =
+            document.createElement("div");
 
         name.className = "card-name";
 
@@ -612,7 +693,7 @@ function displayCard(containerId, hidden = false) {
 }
 
 // ==========================================
-// AFFICHAGE DES SCORES
+// TABLEAU DES JOUEURS
 // ==========================================
 
 function updateScoreboard() {
@@ -623,7 +704,8 @@ function updateScoreboard() {
 
     players.forEach((player, index) => {
 
-        const score = document.createElement("div");
+        const score =
+            document.createElement("div");
 
         score.className = "score";
 
@@ -632,25 +714,55 @@ function updateScoreboard() {
             score.classList.add("current");
         }
 
-        const name = document.createElement("strong");
+        const name =
+            document.createElement("strong");
 
-        name.className = index === 0
-            ? "red"
-            : "blue";
+        name.className = colors[index];
 
         name.textContent = player.name;
 
-        const budget = document.createElement("b");
+        const budget =
+            document.createElement("b");
 
-        budget.textContent = player.budget + " M";
+        budget.textContent =
+            player.budget + " M";
 
-        const count = document.createElement("small");
+        const count =
+            document.createElement("small");
 
         count.textContent =
             player.team.length +
             " / " +
             TEAM_SIZE +
             " ninjas";
+
+        // Équipe complète
+
+        if (remainingPlaces(player) === 0) {
+
+            score.classList.add("done");
+
+            count.textContent =
+                "Équipe complète";
+
+        }
+
+        // Joueur ayant passé
+
+        else if (passed.has(index)) {
+
+            score.classList.add("out");
+
+            count.textContent += " • Passé";
+
+        }
+
+        // Meilleur enchérisseur
+
+        else if (index === highestBidder) {
+
+            count.textContent += " • En tête";
+        }
 
         score.append(name, budget, count);
 
@@ -659,28 +771,20 @@ function updateScoreboard() {
 }
 
 // ==========================================
-// CALCUL DU PRIX APRÈS BONUS ET MALUS
+// CALCUL DU PRIX
 // ==========================================
 
 function calculatePrice(player, amount) {
-
-    // Une mise de 1 M reste toujours possible.
 
     if (amount === 1) return 1;
 
     let price = amount;
 
-    // Pouvoir du Hokage
-
     if (player.discount) {
-
         price *= 0.5;
     }
 
-    // Marque maudite
-
     if (player.curse) {
-
         price *= 1.25;
     }
 
@@ -688,7 +792,7 @@ function calculatePrice(player, amount) {
 }
 
 // ==========================================
-// CALCUL DU BUDGET MAXIMUM
+// MISE MAXIMALE
 // ==========================================
 
 function maximumBid(player) {
@@ -698,12 +802,10 @@ function maximumBid(player) {
     let factor = 1;
 
     if (player.discount) {
-
         factor *= 0.5;
     }
 
     if (player.curse) {
-
         factor *= 1.25;
     }
 
@@ -711,8 +813,6 @@ function maximumBid(player) {
         1,
         Math.floor(limit / factor)
     );
-
-    // Épuisement du chakra
 
     if (player.cap) {
 
@@ -723,7 +823,7 @@ function maximumBid(player) {
 }
 
 // ==========================================
-// VÉRIFICATION DE LA VISIBILITÉ
+// VISIBILITÉ DU PERSONNAGE
 // ==========================================
 
 function isCardHidden() {
@@ -733,18 +833,14 @@ function isCardHidden() {
     if (revealed) return false;
 
     return (
-
         currentPlayer !== starter ||
-
         player.blind > 0 ||
-
         player.genjutsu
-
     );
 }
 
 // ==========================================
-// EFFETS ACTIFS
+// BONUS ET MALUS ACTIFS
 // ==========================================
 
 function getActiveEffects(player) {
@@ -752,27 +848,22 @@ function getActiveEffects(player) {
     const effects = [];
 
     if (player.shield) {
-
         effects.push("🛡️ Susanoo");
     }
 
     if (player.doubleBonus) {
-
         effects.push("🦊 Kurama ×2");
     }
 
     if (player.discount) {
-
         effects.push("👑 Réduction de 50 %");
     }
 
     if (player.curse) {
-
         effects.push("🐍 Prix +25 %");
     }
 
     if (player.genjutsu) {
-
         effects.push("👁️ Genjutsu");
     }
 
@@ -795,12 +886,10 @@ function getActiveEffects(player) {
     }
 
     if (player.freeze) {
-
         effects.push("⛔ Surenchère interdite");
     }
 
     if (player.cap) {
-
         effects.push("⚠️ Mise maximale de 50 M");
     }
 
@@ -815,7 +904,7 @@ function openTurn(keepBid = false) {
 
     const player = getPlayer();
 
-    const opponent = getOpponent();
+    const opponent = players[highestBidder];
 
     const input = $("bidAmount");
 
@@ -824,14 +913,15 @@ function openTurn(keepBid = false) {
     const min = currentBid + 1;
 
     const blocked =
-
         max < min ||
-
         (currentBid > 0 && player.freeze);
 
     write(
         "activePlayer",
-        player.name + " • " + player.budget + " M"
+        player.name +
+        " • " +
+        player.budget +
+        " M"
     );
 
     updateScoreboard();
@@ -840,8 +930,6 @@ function openTurn(keepBid = false) {
         "cardContainer",
         isCardHidden()
     );
-
-    // Effets actifs
 
     write(
         "activeEffects",
@@ -858,14 +946,12 @@ function openTurn(keepBid = false) {
         "(" + player.inventory.length + ")"
     );
 
-    // Offre actuelle
+    // Enchère actuelle
 
     write(
         "offerText",
         currentBid === 0
-
             ? "Mise de départ"
-
             : opponent.name +
             " propose " +
             currentBid +
@@ -878,17 +964,15 @@ function openTurn(keepBid = false) {
     if (!keepBid) {
 
         input.value = currentBid === 0
-
             ? Math.min(50, max)
-
             : Math.min(currentBid + 10, max);
     }
 
     $("priceControl").hidden = blocked;
-
     $("bidButton").hidden = blocked;
 
-    $("passButton").hidden = currentBid === 0;
+    $("passButton").hidden =
+        currentBid === 0;
 
     write("bidError", "");
 
@@ -913,7 +997,7 @@ function openTurn(keepBid = false) {
 }
 
 // ==========================================
-// AFFICHAGE DU PRIX
+// ACTUALISATION DU BOUTON
 // ==========================================
 
 function updateBidButton() {
@@ -925,20 +1009,12 @@ function updateBidButton() {
         amount
     );
 
-    if (highestBidder === null) {
-
-        write(
-            "bidButton",
-            "Valider ma mise"
-        );
-
-    } else {
-
-        write(
-            "bidButton",
-            "Enchérir à " + amount + " M"
-        );
-    }
+    write(
+        "bidButton",
+        highestBidder === null
+            ? "Valider ma mise"
+            : "Enchérir à " + amount + " M"
+    );
 
     if (
         finalPrice !== amount &&
@@ -964,7 +1040,7 @@ $("bidAmount").addEventListener(
 );
 
 // ==========================================
-// MODIFICATION DE LA MISE
+// MODIFICATION DU PRIX
 // ==========================================
 
 function changeBid(amount) {
@@ -973,9 +1049,15 @@ function changeBid(amount) {
 
     let value = Number(input.value) + amount;
 
-    value = Math.max(Number(input.min), value);
+    value = Math.max(
+        Number(input.min),
+        value
+    );
 
-    value = Math.min(Number(input.max), value);
+    value = Math.min(
+        Number(input.max),
+        value
+    );
 
     input.value = value;
 
@@ -983,7 +1065,7 @@ function changeBid(amount) {
 }
 
 // ==========================================
-// VALIDATION D'UNE ENCHÈRE
+// PLACER UNE ENCHÈRE
 // ==========================================
 
 function placeBid() {
@@ -994,7 +1076,8 @@ function placeBid() {
 
     const player = getPlayer();
 
-    const amount = Number($("bidAmount").value);
+    const amount =
+        Number($("bidAmount").value);
 
     const max = maximumBid(player);
 
@@ -1016,19 +1099,59 @@ function placeBid() {
         return;
     }
 
-    // Fin du malus de limitation
-
     player.cap = false;
 
     currentBid = amount;
 
     highestBidder = currentPlayer;
 
-    currentPlayer = 1 - currentPlayer;
+    continueAuction();
+}
+
+// ==========================================
+// CONTINUER L'ENCHÈRE
+// ==========================================
+
+function continueAuction() {
 
     revealed = false;
 
+    const next = nextIndex(
+
+        currentPlayer,
+
+        index =>
+            !passed.has(index) &&
+            index !== highestBidder
+    );
+
+    // Plus aucun adversaire disponible
+
+    if (next === null) {
+
+        settleAuction();
+
+        return;
+    }
+
+    currentPlayer = next;
+
     showTransition();
+}
+
+// ==========================================
+// PASSER SON TOUR
+// ==========================================
+
+function passBid() {
+
+    if (!activeScreen("auction")) return;
+
+    if (highestBidder === null) return;
+
+    passed.add(currentPlayer);
+
+    continueAuction();
 }
 
 // ==========================================
@@ -1045,7 +1168,6 @@ function loseMoney(player, amount) {
     player.budget -= loss;
 
     if (loss > 0) {
-
         player.lastLoss = loss;
     }
 
@@ -1053,18 +1175,14 @@ function loseMoney(player, amount) {
 }
 
 // ==========================================
-// ABANDON DE L'ENCHÈRE
+// FIN DE L'ENCHÈRE
 // ==========================================
 
-function passBid() {
-
-    if (!activeScreen("auction")) return;
-
-    if (highestBidder === null) return;
+function settleAuction() {
 
     winner = players[highestBidder];
 
-    rival = getPlayer();
+    rival = null;
 
     const paidPrice = calculatePrice(
         winner,
@@ -1080,18 +1198,14 @@ function passBid() {
         price: paidPrice,
 
         random: false
-
     });
 
-    // Consommation des effets liés à l'achat
+    // Effets consommés
 
     winner.discount = false;
-
     winner.curse = false;
 
     players[starter].genjutsu = false;
-
-    // Application des effets de fin de manche
 
     const messages = [];
 
@@ -1152,10 +1266,7 @@ function passBid() {
         " ninjas"
     );
 
-    write(
-        "nextButton",
-        "Continuer"
-    );
+    write("nextButton", "Continuer");
 
     showScreen("reveal");
 }
@@ -1165,8 +1276,6 @@ function passBid() {
 // ==========================================
 
 function gainMoney(amount) {
-
-    // Chakra de Kurama
 
     if (winner.doubleBonus) {
 
@@ -1207,14 +1316,16 @@ function transferMoney(from, to, amount) {
 }
 
 // ==========================================
-// TRANSFERT D'UN PERSONNAGE
+// TRANSFERT DE PERSONNAGE
 // ==========================================
 
 function transferCharacter(from, to) {
 
-    const character = randomElement(from.team);
+    const character =
+        randomElement(from.team);
 
-    const index = from.team.indexOf(character);
+    const index =
+        from.team.indexOf(character);
 
     from.team.splice(index, 1);
 
@@ -1231,13 +1342,12 @@ function transferCharacter(from, to) {
 
 function removeCharacter(character) {
 
-    const index = winner.team.indexOf(character);
+    const index =
+        winner.team.indexOf(character);
 
     if (index === -1) return "";
 
     winner.team.splice(index, 1);
-
-    // Remise dans la réserve
 
     deck.unshift(character);
 
@@ -1253,7 +1363,8 @@ function createEventPool(positive) {
 
     const player = winner;
 
-    const opponent = rival;
+    const opponents = activePlayers()
+        .filter(p => p !== winner);
 
     const lastCharacter =
         player.team[player.team.length - 1];
@@ -1266,8 +1377,9 @@ function createEventPool(positive) {
 
     const tiers = [[], [], [], [], []];
 
-    // Ajoute un événement uniquement
-    // si celui-ci est applicable.
+    // ======================================
+    // AJOUT D'UN ÉVÉNEMENT
+    // ======================================
 
     function add(
         level,
@@ -1289,7 +1401,130 @@ function createEventPool(positive) {
         });
     }
 
-    // Technique automatique
+    // ======================================
+    // POUVOIR CIBLANT UN ADVERSAIRE
+    // ======================================
+
+    function targeted(
+        level,
+        name,
+        description,
+        eligible,
+        effect
+    ) {
+
+        const targets =
+            opponents.filter(eligible);
+
+        add(
+
+            level,
+
+            name,
+
+            description,
+
+            targets.length > 0,
+
+            () => {
+
+                function applyTo(target) {
+
+                    rival = target;
+
+                    const result = effect(target);
+
+                    if (result) {
+
+                        return target.name +
+                            " • " +
+                            result;
+                    }
+                }
+
+                // Un seul adversaire disponible
+
+                if (targets.length === 1) {
+
+                    return applyTo(targets[0]);
+                }
+
+                // Plusieurs adversaires
+
+                choosing = true;
+
+                write("selectionTitle", name);
+
+                write(
+                    "selectionTechnique",
+                    RARITIES[level]
+                );
+
+                write(
+                    "selectionDescription",
+                    winner.name +
+                    ", choisis un adversaire."
+                );
+
+                $("cancelSelectionButton").hidden =
+                    true;
+
+                const list = $("selectionList");
+
+                list.classList.add("targets");
+
+                list.replaceChildren();
+
+                targets.forEach(target => {
+
+                    const button =
+                        document.createElement("button");
+
+                    button.className =
+                        "btn-secondary";
+
+                    button.textContent =
+                        target.name +
+                        " • " +
+                        target.budget +
+                        " M • " +
+                        target.team.length +
+                        "/" +
+                        TEAM_SIZE +
+                        " ninjas";
+
+                    button.onclick = () => {
+
+                        if (
+                            !activeScreen("characterSelection") ||
+                            !list.contains(button)
+                        ) return;
+
+                        list.replaceChildren();
+
+                        list.classList.remove("targets");
+
+                        choosing = false;
+
+                        const result = applyTo(target);
+
+                        if (!choosing) {
+
+                            displayEventResult(result);
+                        }
+                    };
+
+                    list.appendChild(button);
+                });
+
+                showScreen("characterSelection");
+            }
+        );
+    }
+
+    // ======================================
+    // EFFETS AUTOMATIQUES
+    // ======================================
 
     function addStatus(
         level,
@@ -1300,11 +1535,8 @@ function createEventPool(positive) {
     ) {
 
         add(
-
             level,
-
             name,
-
             description,
 
             canContinue && !player[property],
@@ -1318,7 +1550,9 @@ function createEventPool(positive) {
         );
     }
 
-    // Technique utilisable dans l'inventaire
+    // ======================================
+    // TECHNIQUES DANS L'INVENTAIRE
+    // ======================================
 
     function addTechnique(
         level,
@@ -1333,11 +1567,8 @@ function createEventPool(positive) {
             );
 
         add(
-
             level,
-
             name,
-
             description,
 
             canContinue &&
@@ -1347,11 +1578,8 @@ function createEventPool(positive) {
             () => {
 
                 player.inventory.push({
-
                     name,
-
                     description,
-
                     level
                 });
 
@@ -1366,7 +1594,7 @@ function createEventPool(positive) {
 
     if (positive) {
 
-        // BONUS FINANCIERS
+        // MISSIONS
 
         add(
             0,
@@ -1407,6 +1635,7 @@ function createEventPool(positive) {
             "Invocation",
             "Obtiens gratuitement un ninja aléatoire.",
             canContinue,
+
             () => {
 
                 const character = deck.pop();
@@ -1414,9 +1643,7 @@ function createEventPool(positive) {
                 player.team.push({
 
                     ...character,
-
                     price: 0,
-
                     random: true
                 });
 
@@ -1427,24 +1654,46 @@ function createEventPool(positive) {
 
         // PILLAGE
 
-        add(
+        targeted(
             1,
             "Pillage",
-            "Vole jusqu'à 50 millions à ton adversaire.",
-            availableMoney(opponent) > 0,
-            () => transferMoney(opponent, player, 50)
+            "Vole jusqu'à 50 M à un adversaire.",
+
+            p => availableMoney(p) > 0,
+
+            p => transferMoney(p, player, 50)
         );
 
         // DÉSERTION
 
-        add(
+        targeted(
             3,
             "Désertion",
-            "Vole un ninja aléatoire à ton adversaire.",
-            hasRoom &&
-            opponent.team.length > 0 &&
-            availableMoney(opponent) >= 1,
-            () => transferCharacter(opponent, player)
+            "Vole un ninja aléatoire à un adversaire.",
+
+            p =>
+                hasRoom &&
+                p.team.length > 0 &&
+                availableMoney(p) >= 1,
+
+            p => transferCharacter(p, player)
+        );
+
+        // BLOCAGE
+
+        targeted(
+            2,
+            "Blocage",
+            "Empêche un adversaire de surenchérir à la prochaine manche.",
+
+            p => !p.freeze,
+
+            p => {
+
+                p.freeze = true;
+
+                return "Surenchère bloquée à la prochaine manche.";
+            }
         );
 
         // VOLONTÉ DU FEU
@@ -1454,6 +1703,7 @@ function createEventPool(positive) {
             "Volonté du feu",
             "Récupère 50 % de ton dernier achat.",
             true,
+
             () => gainMoney(
                 Math.ceil(lastCharacter.price / 2)
             )
@@ -1466,18 +1716,19 @@ function createEventPool(positive) {
             "Double fortune",
             "Double ton budget restant.",
             player.budget > 0,
+
             () => gainMoney(player.budget)
         );
 
-        // ==================================
-        // TECHNIQUES SPÉCIALES
-        // ==================================
+        // SHARINGAN
 
         addTechnique(
             1,
             "Sharingan",
             "Révèle le personnage caché pendant ton tour."
         );
+
+        // BYAKUGAN
 
         addTechnique(
             2,
@@ -1486,11 +1737,15 @@ function createEventPool(positive) {
             deck.length >= 2
         );
 
+        // KAMUI
+
         addTechnique(
             2,
             "Kamui",
             "Remplace le personnage avant la première mise."
         );
+
+        // SUSANOO
 
         addStatus(
             1,
@@ -1499,12 +1754,17 @@ function createEventPool(positive) {
             "shield"
         );
 
+        // HIRAISHIN
+
         add(
             1,
             "Hiraishin",
             "Tu commences la prochaine manche.",
+
             canContinue &&
-            player === players[starter],
+            players.indexOf(player) !==
+            nextIndex(starter, () => true),
+
             () => {
 
                 forcedStarter =
@@ -1514,6 +1774,8 @@ function createEventPool(positive) {
             }
         );
 
+        // CHAKRA DE KURAMA
+
         addStatus(
             2,
             "Chakra de Kurama",
@@ -1521,11 +1783,15 @@ function createEventPool(positive) {
             "doubleBonus"
         );
 
+        // NINJUTSU MÉDICAL
+
         add(
             1,
             "Ninjutsu médical",
             "Récupère ta dernière perte financière.",
+
             player.lastLoss > 0,
+
             () => {
 
                 const amount = player.lastLoss;
@@ -1535,6 +1801,8 @@ function createEventPool(positive) {
                 return gainMoney(amount);
             }
         );
+
+        // POUVOIR DU HOKAGE
 
         addStatus(
             3,
@@ -1550,6 +1818,7 @@ function createEventPool(positive) {
             "Izanagi",
             "Annule et rembourse ta dernière acquisition.",
             true,
+
             () => {
 
                 removeCharacter(lastCharacter);
@@ -1564,11 +1833,13 @@ function createEventPool(positive) {
 
         // AMENOTEJIKARA
 
-        add(
+        targeted(
             3,
             "Amenotejikara",
-            "Échange un ninja avec ton adversaire.",
-            opponent.team.length > 0,
+            "Échange un ninja avec un adversaire.",
+
+            p => p.team.length > 0,
+
             swapCharacterChoice
         );
 
@@ -1578,7 +1849,9 @@ function createEventPool(positive) {
             4,
             "Rinnegan",
             "Choisis gratuitement un ninja parmi cinq.",
+
             hasRoom && deck.length >= 5,
+
             freeCharacterChoice
         );
 
@@ -1588,7 +1861,9 @@ function createEventPool(positive) {
             4,
             "Sage des Six Chemins",
             "Gagne 100 M et une protection.",
+
             canContinue && !player.shield,
+
             () => {
 
                 player.shield = true;
@@ -1601,39 +1876,55 @@ function createEventPool(positive) {
     } else {
 
         // ==================================
-        // MALUS FINANCIERS
+        // MALUS
         // ==================================
 
         add(
             0,
             "Mission échouée",
             "Perds 25 millions.",
+
             availableMoney(player) > 0,
-            () => "-" + loseMoney(player, 25) + " M"
+
+            () => "-" +
+                loseMoney(player, 25) +
+                " M"
         );
 
         add(
             0,
             "Embuscade",
             "Perds 50 millions.",
+
             availableMoney(player) > 0,
-            () => "-" + loseMoney(player, 50) + " M"
+
+            () => "-" +
+                loseMoney(player, 50) +
+                " M"
         );
 
         add(
             1,
             "Destruction du village",
             "Perds 100 millions.",
+
             availableMoney(player) > 0,
-            () => "-" + loseMoney(player, 100) + " M"
+
+            () => "-" +
+                loseMoney(player, 100) +
+                " M"
         );
 
         add(
             2,
             "Guerre ninja",
             "Perds 150 millions.",
+
             availableMoney(player) > 0,
-            () => "-" + loseMoney(player, 150) + " M"
+
+            () => "-" +
+                loseMoney(player, 150) +
+                " M"
         );
 
         // MORT AU COMBAT
@@ -1642,7 +1933,9 @@ function createEventPool(positive) {
             2,
             "Mort au combat",
             "Perds un personnage aléatoire.",
+
             availableMoney(player) >= 1,
+
             () => removeCharacter(
                 randomElement(player.team)
             )
@@ -1650,23 +1943,26 @@ function createEventPool(positive) {
 
         // CORRUPTION
 
-        add(
+        targeted(
             1,
             "Corruption",
-            "Donne jusqu'à 50 M à ton adversaire.",
-            availableMoney(player) > 0,
-            () => transferMoney(player, opponent, 50)
+            "Donne jusqu'à 50 M à un adversaire.",
+
+            () => availableMoney(player) > 0,
+
+            p => transferMoney(player, p, 50)
         );
 
         // TRAHISON
 
-        add(
+        targeted(
             3,
             "Trahison",
-            "Un de tes ninjas rejoint ton adversaire.",
-            availableMoney(player) >= 1 &&
-            remainingPlaces(opponent) > 0,
-            () => transferCharacter(player, opponent)
+            "Un de tes ninjas rejoint un adversaire.",
+
+            () => availableMoney(player) >= 1,
+
+            p => transferCharacter(player, p)
         );
 
         // FAILLITE
@@ -1675,12 +1971,13 @@ function createEventPool(positive) {
             4,
             "Faillite",
             "Perds la moitié de ton budget restant.",
+
             availableMoney(player) > 0,
+
             () => {
 
-                const amount = Math.ceil(
-                    player.budget / 2
-                );
+                const amount =
+                    Math.ceil(player.budget / 2);
 
                 return "-" +
                     loseMoney(player, amount) +
@@ -1688,9 +1985,7 @@ function createEventPool(positive) {
             }
         );
 
-        // ==================================
-        // TECHNIQUES NÉGATIVES
-        // ==================================
+        // GENJUTSU
 
         addStatus(
             1,
@@ -1698,6 +1993,8 @@ function createEventPool(positive) {
             "Ton prochain personnage de départ sera caché.",
             "genjutsu"
         );
+
+        // AMATERASU
 
         addStatus(
             1,
@@ -1707,6 +2004,8 @@ function createEventPool(positive) {
             3
         );
 
+        // TSUKUYOMI
+
         addStatus(
             2,
             "Tsukuyomi",
@@ -1714,12 +2013,16 @@ function createEventPool(positive) {
             "freeze"
         );
 
+        // MARQUE MAUDITE
+
         addStatus(
             1,
             "Marque maudite",
             "Ton prochain achat coûte 25 % plus cher.",
             "curse"
         );
+
+        // ÉPUISEMENT DU CHAKRA
 
         addStatus(
             0,
@@ -1734,7 +2037,9 @@ function createEventPool(positive) {
             3,
             "Shinra Tensei",
             "Perds ton personnage le plus cher.",
+
             availableMoney(player) >= 1,
+
             () => {
 
                 const expensiveCharacter =
@@ -1751,6 +2056,8 @@ function createEventPool(positive) {
             }
         );
 
+        // TSUKUYOMI INFINI
+
         addStatus(
             4,
             "Tsukuyomi infini",
@@ -1764,22 +2071,17 @@ function createEventPool(positive) {
 }
 
 // ==========================================
-// TIRAGE D'UNE RARETÉ
+// TIRAGE DES RARETÉS
 // ==========================================
 
 function drawEvent(positive) {
 
     const tiers = createEventPool(positive);
 
-    // Les raretés sans événement disponible
-    // sont retirées du tirage.
-
     const weights = tiers.map((tier, index) => {
 
         return tier.length > 0
-
             ? RARITY_WEIGHTS[index]
-
             : 0;
     });
 
@@ -1806,37 +2108,53 @@ function drawEvent(positive) {
 }
 
 // ==========================================
-// TIRAGE DU PARCHEMIN
+// PASSAGE APRÈS UNE ACQUISITION
 // ==========================================
 
 function nextRound() {
 
     if (!activeScreen("reveal")) return;
 
-    const random = Math.random();
+    // Équipe complète
+
+    if (remainingPlaces(winner) === 0) {
+
+        advanceRound();
+
+        return;
+    }
 
     currentEvent = null;
 
-    // 30 % de bonus
+    // Bonus et malus activés
 
-    if (random < EVENT_CHANCE) {
+    if (bonusEnabled && malusEnabled) {
 
-        if (bonusEnabled) {
+        const positive = Math.random() < 0.5;
 
-            currentEvent = drawEvent(true);
+        currentEvent = drawEvent(positive);
+
+        if (!currentEvent) {
+            currentEvent = drawEvent(!positive);
         }
 
-        // 30 % de malus
-
-    } else if (random < EVENT_CHANCE * 2) {
-
-        if (malusEnabled) {
-
-            currentEvent = drawEvent(false);
-        }
     }
 
-    // Aucun événement
+    // Uniquement les bonus
+
+    else if (bonusEnabled) {
+
+        currentEvent = drawEvent(true);
+    }
+
+    // Uniquement les malus
+
+    else if (malusEnabled) {
+
+        currentEvent = drawEvent(false);
+    }
+
+    // Aucun événement disponible
 
     if (!currentEvent) {
 
@@ -1854,18 +2172,16 @@ function nextRound() {
 
     write(
         "eventPrivacyMessage",
-        rival.name + ", détourne le regard !"
+        privacy(winner)
     );
 
-    if ($("mysteryLabel")) {
+    write(
+        "mysteryLabel",
+        "Quel sera ton destin ?"
+    );
 
-        write(
-            "mysteryLabel",
-            "Quel sera ton destin ?"
-        );
-    }
-
-    $("mysteryScroll").classList.remove("opening");
+    $("mysteryScroll")
+        .classList.remove("opening");
 
     $("openScrollButton").disabled = false;
 
@@ -1888,7 +2204,8 @@ function openScroll() {
 
     $("openScrollButton").disabled = true;
 
-    $("mysteryScroll").classList.add("opening");
+    $("mysteryScroll")
+        .classList.add("opening");
 
     const delay = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
@@ -1900,8 +2217,6 @@ function openScroll() {
 
         const event = currentEvent;
 
-        // Vérification du Susanoo
-
         const blocked =
             !event.positive && winner.shield;
 
@@ -1910,7 +2225,7 @@ function openScroll() {
             winner.shield = false;
         }
 
-        // Type de l'événement
+        // Type d'événement
 
         if (blocked) {
 
@@ -1931,16 +2246,12 @@ function openScroll() {
             write("eventIcon", "☠");
         }
 
-        // Nom de l'événement
-
         write("eventName", event.name);
 
         write(
             "eventDescription",
             event.description
         );
-
-        // Rareté
 
         write(
             "eventRarity",
@@ -1966,8 +2277,6 @@ function openScroll() {
 
         write("eventStatus", "");
 
-        // Application de l'effet
-
         let result;
 
         if (blocked) {
@@ -1980,8 +2289,7 @@ function openScroll() {
             result = event.apply();
         }
 
-        // Les techniques nécessitant un choix
-        // ouvrent leur propre écran.
+        // Certains pouvoirs demandent un choix
 
         if (!choosing) {
 
@@ -1992,7 +2300,7 @@ function openScroll() {
 }
 
 // ==========================================
-// AFFICHAGE DU RÉSULTAT DE L'ÉVÉNEMENT
+// RÉSULTAT DE L'ÉVÉNEMENT
 // ==========================================
 
 function displayEventResult(result) {
@@ -2002,7 +2310,6 @@ function displayEventResult(result) {
     write("eventResult", result);
 
     write(
-
         "eventStats",
 
         winner.name +
@@ -2013,10 +2320,7 @@ function displayEventResult(result) {
         " / " +
         TEAM_SIZE +
         " ninjas"
-
     );
-
-    // Enregistrement dans l'historique
 
     eventHistory.push(
 
@@ -2045,34 +2349,35 @@ function finishEvent() {
 }
 
 // ==========================================
-// PASSAGE À LA MANCHE SUIVANTE
+// MANCHE SUIVANTE
 // ==========================================
 
 function advanceRound() {
 
-    const fullTeam = players.some(player => {
+    // Il ne reste qu'une équipe incomplète
 
-        return player.team.length >= TEAM_SIZE;
-    });
-
-    // Vérification après application de l'effet
-
-    if (fullTeam) {
+    if (activePlayers().length <= 1) {
 
         finishGame();
 
         return;
     }
 
-    // Hiraishin permet de modifier le premier joueur
+    // Utilisation de Hiraishin
 
-    if (forcedStarter !== null) {
+    if (
+        forcedStarter !== null &&
+        remainingPlaces(players[forcedStarter]) > 0
+    ) {
 
         starter = forcedStarter;
 
     } else {
 
-        starter = 1 - starter;
+        starter = nextIndex(
+            starter,
+            () => true
+        );
     }
 
     forcedStarter = null;
@@ -2085,7 +2390,7 @@ function advanceRound() {
 }
 
 // ==========================================
-// OUVERTURE DE L'INVENTAIRE
+// INVENTAIRE
 // ==========================================
 
 function openInventory() {
@@ -2115,10 +2420,7 @@ function openInventory() {
         "Tu ne possèdes aucune technique."
     );
 
-    if ($("inventoryError")) {
-
-        write("inventoryError", "");
-    }
+    write("inventoryError", "");
 
     player.inventory.forEach(technique => {
 
@@ -2137,7 +2439,8 @@ function openInventory() {
             !isCardHidden()
         ) {
 
-            reason = "La carte est déjà visible.";
+            reason =
+                "La carte est déjà visible.";
         }
 
         // Vérification du Kamui
@@ -2165,7 +2468,6 @@ function openInventory() {
         button.disabled = reason !== "";
 
         button.textContent =
-
             technique.name +
             " • " +
             (reason || technique.description);
@@ -2198,9 +2500,7 @@ function useTechnique(technique) {
 
     switch (technique.name) {
 
-        // ==================================
         // SHARINGAN
-        // ==================================
 
         case "Sharingan":
 
@@ -2214,9 +2514,7 @@ function useTechnique(technique) {
 
             break;
 
-        // ==================================
         // BYAKUGAN
-        // ==================================
 
         case "Byakugan":
 
@@ -2228,9 +2526,7 @@ function useTechnique(technique) {
 
             break;
 
-        // ==================================
         // KAMUI
-        // ==================================
 
         case "Kamui":
 
@@ -2258,31 +2554,33 @@ function useTechnique(technique) {
     }
 }
 
-// ==========================================
-// FERMETURE DE L'INVENTAIRE
-// ==========================================
-
 function closeInventory() {
 
     openTurn(true);
 }
 
 // ==========================================
-// CRÉATION D'UNE CARTE SÉLECTIONNABLE
+// CRÉATION D'UNE CARTE DE SÉLECTION
 // ==========================================
 
-function createSelectionCard(character, callback) {
+function createSelectionCard(
+    character,
+    callback
+) {
 
     const card = document.createElement(
         callback ? "button" : "div"
     );
 
-    card.className = "pick";
+    card.className = "selection-card";
 
     const image =
         createCharacterImage(character);
 
-    const name = document.createElement("p");
+    const name =
+        document.createElement("p");
+
+    name.className = "selection-card-name";
 
     name.textContent = character.name;
 
@@ -2332,7 +2630,7 @@ function closeByakugan() {
 }
 
 // ==========================================
-// SÉLECTION DE PERSONNAGES
+// SÉLECTION D'UN PERSONNAGE
 // ==========================================
 
 function showCharacterSelection(
@@ -2353,20 +2651,16 @@ function showCharacterSelection(
         description
     );
 
-    if ($("selectionTechnique")) {
+    write(
+        "selectionTechnique",
+        RARITIES[currentEvent.level]
+    );
 
-        write(
-            "selectionTechnique",
-            RARITIES[currentEvent.level]
-        );
-    }
-
-    if ($("cancelSelectionButton")) {
-
-        $("cancelSelectionButton").hidden = true;
-    }
+    $("cancelSelectionButton").hidden = true;
 
     const container = $("selectionList");
+
+    container.classList.remove("targets");
 
     container.replaceChildren();
 
@@ -2378,9 +2672,9 @@ function showCharacterSelection(
 
             selected => {
 
-                if (!activeScreen("characterSelection")) {
-                    return;
-                }
+                if (
+                    !activeScreen("characterSelection")
+                ) return;
 
                 callback(selected);
             }
@@ -2392,8 +2686,9 @@ function showCharacterSelection(
     showScreen("characterSelection");
 }
 
-// Les choix du Rinnegan et d'Amenotejikara
-// sont obligatoires.
+// ==========================================
+// ANNULATION
+// ==========================================
 
 function cancelSelection() {
 
@@ -2418,21 +2713,28 @@ function swapCharacterChoice() {
 
             showCharacterSelection(
 
-                "Choisis le ninja adverse à récupérer.",
+                "Choisis le ninja de " +
+                rival.name +
+                " à récupérer.",
 
                 rival.team,
 
                 enemyCharacter => {
 
                     const myIndex =
-                        winner.team.indexOf(myCharacter);
+                        winner.team.indexOf(
+                            myCharacter
+                        );
 
                     const enemyIndex =
-                        rival.team.indexOf(enemyCharacter);
+                        rival.team.indexOf(
+                            enemyCharacter
+                        );
 
-                    if (myIndex === -1 || enemyIndex === -1) {
-                        return;
-                    }
+                    if (
+                        myIndex === -1 ||
+                        enemyIndex === -1
+                    ) return;
 
                     winner.team[myIndex] =
                         enemyCharacter;
@@ -2459,7 +2761,8 @@ function swapCharacterChoice() {
 
 function freeCharacterChoice() {
 
-    const availableCharacters = deck.slice(-5);
+    const availableCharacters =
+        deck.slice(-5);
 
     showCharacterSelection(
 
@@ -2469,7 +2772,8 @@ function freeCharacterChoice() {
 
         character => {
 
-            const index = deck.indexOf(character);
+            const index =
+                deck.indexOf(character);
 
             if (index === -1) return;
 
@@ -2501,7 +2805,7 @@ function finishGame() {
 
     players.forEach(player => {
 
-        // Compléter les équipes incomplètes
+        // Complétion des équipes restantes
 
         while (
             player.team.length < TEAM_SIZE &&
@@ -2527,7 +2831,7 @@ function finishGame() {
 }
 
 // ==========================================
-// HISTORIQUE DES ÉVÉNEMENTS
+// HISTORIQUE DE LA PARTIE
 // ==========================================
 
 function displayEventHistory() {
@@ -2541,7 +2845,8 @@ function displayEventHistory() {
 
     eventHistory.forEach(event => {
 
-        const line = document.createElement("p");
+        const line =
+            document.createElement("p");
 
         line.textContent = event;
 
@@ -2550,7 +2855,7 @@ function displayEventHistory() {
 }
 
 // ==========================================
-// AFFICHAGE DES ÉQUIPES FINALES
+// AFFICHAGE DES RÉSULTATS
 // ==========================================
 
 function displayResults() {
@@ -2561,18 +2866,23 @@ function displayResults() {
 
     players.forEach((player, index) => {
 
-        const team = document.createElement("div");
+        const team =
+            document.createElement("div");
 
         team.className = "team";
 
-        const title = document.createElement("h3");
+        // Nom du joueur
 
-        title.className =
-            index === 0 ? "red" : "blue";
+        const title =
+            document.createElement("h3");
+
+        title.className = colors[index];
 
         title.textContent = player.name;
 
         team.appendChild(title);
+
+        // Personnages de l'équipe
 
         player.team.forEach(character => {
 
@@ -2599,11 +2909,13 @@ function displayResults() {
 
             if (character.random) {
 
-                price.textContent = "🎲 Aléatoire";
+                price.textContent =
+                    "🎲 Aléatoire";
 
             } else if (character.price === 0) {
 
-                price.textContent = "Gratuit";
+                price.textContent =
+                    "Gratuit";
 
             } else {
 
@@ -2618,10 +2930,14 @@ function displayResults() {
             team.appendChild(member);
         });
 
-        const budget = document.createElement("p");
+        // Budget restant
+
+        const budget =
+            document.createElement("p");
 
         budget.textContent =
-            player.budget + " M restants";
+            player.budget +
+            " M restants";
 
         team.appendChild(budget);
 

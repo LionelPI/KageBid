@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
 
 /* ======================================== */
-/* VARIABLES                               */
+/* VARIABLES                                */
 /* ======================================== */
 
 :root {
@@ -30,7 +30,7 @@
 }
 
 /* ======================================== */
-/* GÉNÉRAL                                 */
+/* BASE                                     */
 /* ======================================== */
 
 * {
@@ -71,6 +71,10 @@ input:focus-visible {
 [hidden] {
     display: none !important;
 }
+
+/* ======================================== */
+/* TEXTES                                   */
+/* ======================================== */
 
 h1,
 h2,
@@ -144,6 +148,10 @@ p {
     box-shadow: 0 0 80px #000;
 }
 
+/* ======================================== */
+/* ÉCRANS                                   */
+/* ======================================== */
+
 .screen {
     display: none;
 
@@ -169,7 +177,7 @@ p {
 }
 
 /* ======================================== */
-/* ACCUEIL NARUTO                           */
+/* ACCUEIL                                  */
 /* ======================================== */
 
 #home {
@@ -185,6 +193,10 @@ p {
             url("../images/village.png")
             center / cover no-repeat;
 }
+
+/* ======================================== */
+/* TITRE NARUTO                             */
+/* ======================================== */
 
 .naruto-header {
     position: absolute;
@@ -239,6 +251,7 @@ p {
 
     width: 85%;
     height: 24px;
+
     top: 62%;
 
     background: #00d9f5;
@@ -279,7 +292,6 @@ p {
     font-family: Georgia, serif;
     font-style: italic;
     font-weight: 900;
-
     font-size: clamp(17px, 5vw, 26px);
 
     transform: rotate(-5deg);
@@ -305,7 +317,9 @@ p {
     );
 }
 
-/* Naruto et Sasuke */
+/* ======================================== */
+/* LOGO ANIMÉ                               */
+/* ======================================== */
 
 .fighters-container {
     position: absolute;
@@ -343,7 +357,9 @@ p {
     pointer-events: none;
 }
 
-/* Bouton commencer */
+/* ======================================== */
+/* BOUTON COMMENCER                         */
+/* ======================================== */
 
 .start-button {
     position: absolute;
@@ -358,6 +374,7 @@ p {
     font-size: clamp(35px, 9vw, 48px);
 
     letter-spacing: 2px;
+
     color: #fff0c8;
 
     background: linear-gradient(
@@ -381,33 +398,15 @@ p {
     z-index: 10;
 
     clip-path: polygon(
-            2% 20%,
-            8% 10%,
-            5% 5%,
-            25% 7%,
-            42% 0,
-            48% 5%,
-            90% 2%,
-            86% 8%,
-            100% 4%,
-            97% 20%,
-            100% 25%,
-            96% 46%,
-            99% 52%,
-            95% 76%,
-            100% 82%,
-            90% 90%,
-            94% 98%,
-            65% 95%,
-            50% 100%,
-            28% 94%,
-            0 100%,
-            4% 88%,
-            0 80%,
-            3% 63%,
-            0 53%,
-            4% 35%,
-            0 34%
+            2% 20%, 8% 10%, 5% 5%,
+            25% 7%, 42% 0, 48% 5%,
+            90% 2%, 86% 8%, 100% 4%,
+            97% 20%, 100% 25%, 96% 46%,
+            99% 52%, 95% 76%, 100% 82%,
+            90% 90%, 94% 98%, 65% 95%,
+            50% 100%, 28% 94%, 0 100%,
+            4% 88%, 0 80%, 3% 63%,
+            0 53%, 4% 35%, 0 34%
     );
 
     box-shadow:
@@ -429,7 +428,7 @@ p {
 }
 
 /* ======================================== */
-/* BOUTONS                                  */
+/* BOUTONS PRINCIPAUX                       */
 /* ======================================== */
 
 .btn-primary,
@@ -465,19 +464,12 @@ p {
     transform: rotate(-1deg);
 
     clip-path: polygon(
-            4% 3%,
-            98% 0,
-            96% 9%,
-            100% 13%,
-            98% 84%,
-            93% 88%,
-            97% 97%,
-            1% 100%,
-            4% 88%,
-            0 86%,
-            2% 17%,
-            0 13%,
-            6% 9%
+            4% 3%, 98% 0,
+            96% 9%, 100% 13%,
+            98% 84%, 93% 88%,
+            97% 97%, 1% 100%,
+            4% 88%, 0 86%,
+            2% 17%, 0 13%, 6% 9%
     );
 
     box-shadow: inset 0 0 0 3px #261516;
@@ -512,7 +504,7 @@ p {
 }
 
 /* ======================================== */
-/* BANDEAUX ET SOUS-TITRES                  */
+/* BANNIÈRES                                */
 /* ======================================== */
 
 .banner {
@@ -533,6 +525,7 @@ p {
     border-bottom: 4px ridge #c78142;
 
     border-radius: 8px;
+
     box-shadow: 0 6px 10px #0005;
 
     transform: rotate(-1deg);
@@ -614,6 +607,7 @@ p {
     flex-direction: column;
 
     gap: 17px;
+
     padding: 26px 18px;
 
     background:
@@ -675,12 +669,68 @@ p {
 .separator {
     width: 100%;
     height: 2px;
-
     background: #79533170;
 }
 
 /* ======================================== */
-/* CONFIGURATION                            */
+/* SÉLECTION DU NOMBRE DE JOUEURS           */
+/* ======================================== */
+
+.player-count {
+    border: 0;
+    min-width: 0;
+}
+
+.player-count legend {
+    margin: 0 auto 8px;
+
+    font-family: "Bangers", Impact, sans-serif;
+    font-size: 24px;
+}
+
+.modes {
+    display: flex;
+    gap: 8px;
+}
+
+.modes button {
+    flex: 1;
+
+    padding: 7px;
+
+    border-radius: 7px;
+    border: 2px solid var(--brown);
+
+    background: #fff1d2;
+
+    color: var(--black);
+
+    font-family: "Bangers", Impact, sans-serif;
+    font-size: 25px;
+
+    transition: 0.2s;
+}
+
+.modes button:hover {
+    filter: brightness(1.08);
+}
+
+.modes button:active {
+    transform: scale(0.95);
+}
+
+.modes button[aria-pressed="true"] {
+    background: linear-gradient(
+            120deg,
+            #ffb000,
+            #ff6400
+    );
+
+    box-shadow: 0 3px var(--brown);
+}
+
+/* ======================================== */
+/* CONFIGURATION DES JOUEURS                */
 /* ======================================== */
 
 .player-input {
@@ -705,12 +755,28 @@ p {
     border-radius: 50%;
 }
 
+/* JOUEUR 1 */
+
 .red {
     color: #b6222d;
 }
 
+/* JOUEUR 2 */
+
 .blue {
     color: #155bae;
+}
+
+/* JOUEUR 3 */
+
+.green {
+    color: #116343;
+}
+
+/* JOUEUR 4 */
+
+.purple {
+    color: #76318d;
 }
 
 .player-input input {
@@ -738,6 +804,10 @@ p {
     letter-spacing: 1px;
 }
 
+/* ======================================== */
+/* PARAMÈTRES BONUS ET MALUS                */
+/* ======================================== */
+
 .setting {
     display: flex;
     align-items: center;
@@ -752,11 +822,8 @@ p {
     font-size: 24px;
 }
 
-/* Interrupteurs */
-
 .switch {
     position: relative;
-
     width: 65px;
     height: 32px;
 }
@@ -777,6 +844,7 @@ p {
     border: 2px solid #38251b;
 
     cursor: pointer;
+
     transition: 0.3s;
 }
 
@@ -792,6 +860,7 @@ p {
     bottom: 2px;
 
     background: #fff2d6;
+
     border-radius: 50%;
 
     transition: 0.3s;
@@ -809,7 +878,9 @@ p {
     outline: 3px solid var(--blue);
 }
 
-/* Importation */
+/* ======================================== */
+/* IMPORTATION DES PERSONNAGES              */
+/* ======================================== */
 
 .import-section {
     font-size: 18px;
@@ -832,7 +903,7 @@ summary {
 }
 
 /* ======================================== */
-/* SILHOUETTE DU NINJA                      */
+/* SILHOUETTE MYSTÉRIEUSE                   */
 /* ======================================== */
 
 .mystery-ninja {
@@ -846,6 +917,7 @@ summary {
     height: 320px;
 
     flex-shrink: 0;
+
     pointer-events: none;
 }
 
@@ -896,6 +968,7 @@ summary {
 
 .ground-shadow {
     position: absolute;
+
     bottom: 0;
 
     width: 170px;
@@ -911,16 +984,38 @@ summary {
 }
 
 /* ======================================== */
-/* TABLEAU DES SCORES                       */
+/* TABLEAU DES BUDGETS                      */
 /* ======================================== */
 
 .scoreboard {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
     width: 100%;
+
     gap: 10px;
 }
+
+/* MODE 3 JOUEURS */
+
+.scoreboard.trio {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 5px;
+}
+
+.scoreboard.trio .score {
+    padding: 6px 2px;
+}
+
+.trio .score strong {
+    font-size: 17px;
+}
+
+/* MODE 2 ET 4 JOUEURS */
 
 .score {
     background: #fff0d2ed;
@@ -933,13 +1028,29 @@ summary {
     overflow-wrap: anywhere;
 }
 
+/* JOUEUR ACTUEL */
+
 .score.current {
     border-color: var(--orange);
+
     box-shadow: 0 0 12px #ffb000;
 }
 
+/* ÉQUIPE COMPLÈTE */
+
+.score.done {
+    background: #d0edc9;
+}
+
+/* JOUEUR AYANT PASSÉ */
+
+.score.out {
+    background: #dfd6c7;
+}
+
 .score strong,
-.score b {
+.score b,
+.score small {
     display: block;
 }
 
@@ -972,6 +1083,7 @@ summary {
     position: relative;
 
     width: min(100%, 270px);
+
     aspect-ratio: 1 / 1.15;
 
     border: 6px ridge var(--gold);
@@ -1007,6 +1119,7 @@ summary {
     font-weight: bold;
 
     color: #fff1cc;
+
     text-shadow: 4px 5px #0005;
 }
 
@@ -1017,6 +1130,7 @@ summary {
     left: 0;
 
     width: 100%;
+
     padding: 10px;
 
     background: linear-gradient(
@@ -1032,10 +1146,13 @@ summary {
     font-size: 27px;
 
     letter-spacing: 1px;
+
     overflow-wrap: anywhere;
 }
 
-/* Carte cachée */
+/* ======================================== */
+/* CARTE CACHÉE                             */
+/* ======================================== */
 
 .mystery {
     display: grid;
@@ -1053,7 +1170,9 @@ summary {
 .mystery::before,
 .mystery::after {
     content: "";
+
     position: absolute;
+
     aspect-ratio: 1;
 }
 
@@ -1094,7 +1213,9 @@ summary {
 
 .price-control {
     display: grid;
-    grid-template-columns: 52px 1fr 32px 52px;
+
+    grid-template-columns:
+        52px 1fr 32px 52px;
 
     gap: 7px;
 
@@ -1152,6 +1273,7 @@ input::-webkit-outer-spin-button {
 
 .modified-price {
     padding: 7px;
+
     border-radius: 6px;
 
     background: #82501922;
@@ -1161,7 +1283,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* BOUTON D'INVENTAIRE                      */
+/* BOUTON INVENTAIRE                        */
 /* ======================================== */
 
 .inventory-button {
@@ -1201,6 +1323,7 @@ input::-webkit-outer-spin-button {
     background: var(--orange);
 
     color: white;
+
     font-size: 20px;
 }
 
@@ -1213,9 +1336,25 @@ input::-webkit-outer-spin-button {
 
     display: flex;
     flex-wrap: wrap;
-
     justify-content: center;
+
     gap: 7px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.active-effects:not(:empty) {
+    padding: 8px 12px;
+
+    background: #14213dea;
+
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+
+    color: white;
 }
 
 .effect-badge {
@@ -1243,7 +1382,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* BONUS ET MALUS                           */
+/* ÉVÉNEMENTS                               */
 /* ======================================== */
 
 .event {
@@ -1268,15 +1407,15 @@ input::-webkit-outer-spin-button {
     border: 2px solid #a52929;
 }
 
-/* ======================================== */
-/* PARCHEMIN MYSTÉRIEUX                     */
-/* ======================================== */
-
 #mysteryEvent,
 #eventReveal {
     background: rgba(4, 10, 25, 0.55);
     backdrop-filter: blur(3px);
 }
+
+/* ======================================== */
+/* PARCHEMIN MYSTÉRIEUX                     */
+/* ======================================== */
 
 .event-animation {
     position: relative;
@@ -1300,17 +1439,17 @@ input::-webkit-outer-spin-button {
     display: grid;
     place-items: center;
 
-    background:
-            linear-gradient(
-                    180deg,
-                    #9b6128,
-                    #ffdf9f 15%,
-                    #fff0c5 45%,
-                    #e4b776 80%,
-                    #8b4e1d
-            );
+    background: linear-gradient(
+            180deg,
+            #9b6128,
+            #ffdf9f 15%,
+            #fff0c5 45%,
+            #e4b776 80%,
+            #8b4e1d
+    );
 
     border: 3px solid #3d2c20;
+
     border-left: 28px double #182349;
     border-right: 28px double #182349;
 
@@ -1366,8 +1505,6 @@ input::-webkit-outer-spin-button {
     box-shadow: 0 5px 10px #0005;
 }
 
-/* Aura du parchemin */
-
 .scroll-aura {
     position: absolute;
 
@@ -1386,8 +1523,6 @@ input::-webkit-outer-spin-button {
     animation: auraPulse 2s infinite ease-in-out;
 }
 
-/* Animation lors de l'ouverture */
-
 .mystery-scroll.opening {
     animation: scrollShake 0.15s infinite;
 }
@@ -1396,7 +1531,9 @@ input::-webkit-outer-spin-button {
     animation: scrollExplosion 0.6s forwards;
 }
 
-/* Fumée */
+/* ======================================== */
+/* FUMÉE ET PARTICULES                      */
+/* ======================================== */
 
 .event-smoke {
     position: absolute;
@@ -1416,6 +1553,7 @@ input::-webkit-outer-spin-button {
     opacity: 0;
 
     pointer-events: none;
+
     z-index: 5;
 }
 
@@ -1423,18 +1561,18 @@ input::-webkit-outer-spin-button {
     animation: smokeExplosion 0.8s ease-out forwards;
 }
 
-/* Particules */
-
 .event-particles {
     position: absolute;
     inset: 0;
 
     pointer-events: none;
+
     z-index: 6;
 }
 
 .event-particle {
     position: absolute;
+
     top: 50%;
     left: 50%;
 
@@ -1473,7 +1611,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* CARTE DE RÉVÉLATION                      */
+/* CARTE BONUS OU MALUS                     */
 /* ======================================== */
 
 .event-card {
@@ -1497,13 +1635,15 @@ input::-webkit-outer-spin-button {
             #080d1d
     );
 
-    border: 4px solid var(--rarity-color, var(--gold));
+    border: 4px solid
+    var(--rarity, var(--rarity-color, var(--gold)));
+
     border-radius: 20px;
 
     color: white;
 
     box-shadow:
-            0 0 25px var(--rarity-color, var(--gold)),
+            0 0 25px var(--rarity, var(--rarity-color, var(--gold))),
             inset 0 0 20px #ffffff10;
 
     animation: eventReveal 0.7s ease-out;
@@ -1518,16 +1658,17 @@ input::-webkit-outer-spin-button {
     font-size: 25px;
 
     letter-spacing: 3px;
+
     text-transform: uppercase;
 
-    color: var(--rarity-color, var(--gold));
+    color: var(--rarity, var(--rarity-color, var(--gold)));
 }
 
 .event-icon {
     font-size: 75px;
 
     filter: drop-shadow(
-            0 0 12px var(--rarity-color, var(--gold))
+            0 0 12px var(--rarity, var(--gold))
     );
 
     animation: floating 2.5s infinite ease-in-out;
@@ -1587,7 +1728,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* INVENTAIRE DES TECHNIQUES                */
+/* INVENTAIRE                               */
 /* ======================================== */
 
 #inventory {
@@ -1601,6 +1742,7 @@ input::-webkit-outer-spin-button {
     flex-direction: column;
 
     width: 100%;
+
     gap: 12px;
 }
 
@@ -1609,7 +1751,6 @@ input::-webkit-outer-spin-button {
 
     display: flex;
     flex-direction: column;
-
     align-items: center;
 
     gap: 10px;
@@ -1655,6 +1796,11 @@ input::-webkit-outer-spin-button {
     font-size: 19px;
 }
 
+.technique-button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 #emptyInventory {
     font-size: 19px;
     color: #77512d;
@@ -1682,7 +1828,9 @@ input::-webkit-outer-spin-button {
     width: 100%;
 
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
     gap: 15px;
 }
@@ -1691,6 +1839,7 @@ input::-webkit-outer-spin-button {
     position: relative;
 
     width: 100%;
+    min-width: 0;
 
     display: flex;
     flex-direction: column;
@@ -1723,10 +1872,12 @@ button.selection-card:active {
 .selection-card img,
 .selection-card .character-fallback {
     width: 100%;
+
     aspect-ratio: 1;
     height: auto;
 
     object-fit: cover;
+
     font-size: 55px;
 }
 
@@ -1753,6 +1904,42 @@ button.selection-card:active {
     transform: scale(1.03);
 }
 
+#selectionList .selection-card img {
+    object-fit: contain;
+}
+
+/* ======================================== */
+/* SÉLECTION D'UN ADVERSAIRE                */
+/* ======================================== */
+
+#selectionList.targets {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    width: 100%;
+
+    gap: 15px;
+}
+
+#selectionList.targets button {
+    width: 100%;
+    height: auto;
+
+    min-height: 54px;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+}
+
+#selectionList.targets button:hover {
+    border-color: var(--orange);
+
+    box-shadow: 0 0 12px #ff990088;
+}
+
 /* ======================================== */
 /* BYAKUGAN                                 */
 /* ======================================== */
@@ -1769,19 +1956,80 @@ button.selection-card:active {
     box-shadow: 0 0 25px #ad78ff99;
 }
 
-.byakugan-cards .selection-card {
-    border-color: #d7bbff;
+#byakuganCards {
+    display: grid;
 
-    box-shadow:
-            0 0 15px #9966ff,
-            0 0 30px #b983ff55;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 450px;
+
+    margin: 0 auto;
+}
+
+#byakuganCards .selection-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    border: 3px solid #d7bbff;
+    border-radius: 14px;
+
+    background: #17152e;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 15px #9966ff;
 
     animation: cardEntry 0.7s ease-out;
 }
 
-.byakugan-cards .selection-card:nth-child(2) {
+#byakuganCards .selection-card:nth-child(2) {
     animation-delay: 0.2s;
     animation-fill-mode: backwards;
+}
+
+#byakuganCards img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+}
+
+#byakuganCards .selection-card-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 55px;
+
+    flex: 1;
+
+    margin: 0;
+    padding: 8px;
+
+    background: linear-gradient(
+            135deg,
+            #fff0ce,
+            #e8bd80
+    );
+
+    color: #201719;
+
+    font-family: "Bangers", Impact, sans-serif;
+    font-size: clamp(15px, 4.5vw, 22px);
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
 }
 
 /* ======================================== */
@@ -1792,7 +2040,9 @@ button.selection-card:active {
     width: 100%;
 
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
     gap: 12px;
 }
@@ -1818,7 +2068,23 @@ button.selection-card:active {
 .team h3 {
     font-size: 24px;
     margin-bottom: 12px;
+
+    overflow-wrap: anywhere;
 }
+
+/* ÉQUIPE 3 SUR TOUTE LA LARGEUR */
+
+#finalTeams.trio .team:last-child {
+    grid-column: 1 / -1;
+}
+
+#finalTeams.trio .team:last-child .member img {
+    max-width: 78px;
+}
+
+/* ======================================== */
+/* MEMBRES DES ÉQUIPES                      */
+/* ======================================== */
 
 .member {
     display: flex;
@@ -1842,6 +2108,7 @@ button.selection-card:active {
     object-fit: cover;
 
     font-size: 30px;
+
     flex-shrink: 0;
 }
 
@@ -1850,6 +2117,7 @@ button.selection-card:active {
     min-width: 0;
 
     padding: 4px;
+
     overflow-wrap: anywhere;
 }
 
@@ -1865,7 +2133,7 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* HISTORIQUE DE LA PARTIE                  */
+/* HISTORIQUE DES ÉVÉNEMENTS                */
 /* ======================================== */
 
 #eventHistoryPanel summary {
@@ -1879,13 +2147,16 @@ button.selection-card:active {
     flex-direction: column;
 
     gap: 10px;
+
     margin-top: 15px;
 }
 
-.history-item {
+.history-item,
+#eventHistory p {
     padding: 12px;
 
     text-align: left;
+
     font-size: 18px;
     font-weight: 600;
 
@@ -1908,21 +2179,40 @@ button.selection-card:active {
 }
 
 /* ======================================== */
+/* GESTION DES TEXTES LONGS                 */
+/* ======================================== */
+
+#transitionMessage,
+#eventPrivacyMessage,
+.team h3,
+.banner h2,
+#offerText,
+#selectionList button,
+#eventPlayer,
+#winnerName {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+/* ======================================== */
 /* FEUILLES ANIMÉES                         */
 /* ======================================== */
 
 #leaves {
     position: absolute;
+
     inset: 0;
 
     overflow: hidden;
 
     pointer-events: none;
+
     z-index: 4;
 }
 
 .leaf {
     position: absolute;
+
     top: -30px;
 
     width: 12px;
@@ -1940,7 +2230,7 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* ANIMATIONS GÉNÉRALES                     */
+/* ANIMATION APPARITION DES ÉCRANS          */
 /* ======================================== */
 
 @keyframes screenAppear {
@@ -1955,6 +2245,10 @@ button.selection-card:active {
         transform: translateY(0);
     }
 }
+
+/* ======================================== */
+/* ANIMATION DU TITRE                       */
+/* ======================================== */
 
 @keyframes titleEntrance {
 
@@ -1974,6 +2268,10 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* ANIMATION DU LOGO                        */
+/* ======================================== */
+
 @keyframes fightersEntrance {
 
     from {
@@ -1987,22 +2285,38 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* ANIMATION DU BOUTON COMMENCER            */
+/* ======================================== */
+
 @keyframes buttonEntrance {
 
-    0%, 60% {
+    0%,
+    60% {
         opacity: 0;
-        transform: translateY(100px) rotate(-2deg);
+
+        transform:
+                translateY(100px)
+                rotate(-2deg);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0) rotate(-2deg);
+
+        transform:
+                translateY(0)
+                rotate(-2deg);
     }
 }
 
+/* ======================================== */
+/* ANIMATION FLOTTANTE                      */
+/* ======================================== */
+
 @keyframes floating {
 
-    0%, 100% {
+    0%,
+    100% {
         translate: 0 0;
     }
 
@@ -2011,34 +2325,56 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* ANIMATION DES CARTES                     */
+/* ======================================== */
+
 @keyframes cardEntry {
 
     from {
         opacity: 0;
-        transform: rotateY(90deg) scale(0.8);
+
+        transform:
+                rotateY(90deg)
+                scale(0.8);
     }
 
     to {
         opacity: 1;
-        transform: rotateY(0) scale(1);
+
+        transform:
+                rotateY(0)
+                scale(1);
     }
 }
+
+/* ======================================== */
+/* ANIMATION DES FEUILLES                   */
+/* ======================================== */
 
 @keyframes fall {
 
     from {
-        transform: translate(0, -30px) rotate(0deg);
+        transform:
+                translate(0, -30px)
+                rotate(0deg);
     }
 
     to {
-        transform: translate(-120px, 120dvh)
-        rotate(720deg);
+        transform:
+                translate(-120px, 120dvh)
+                rotate(720deg);
     }
 }
 
+/* ======================================== */
+/* ANIMATION DE L'AURA                      */
+/* ======================================== */
+
 @keyframes auraPulse {
 
-    0%, 100% {
+    0%,
+    100% {
         opacity: 0.6;
         transform: scale(0.95);
     }
@@ -2049,9 +2385,14 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* ANIMATION DES YEUX                       */
+/* ======================================== */
+
 @keyframes eyesPulse {
 
-    0%, 100% {
+    0%,
+    100% {
         opacity: 0.7;
     }
 
@@ -2061,23 +2402,34 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* ANIMATIONS DES ÉVÉNEMENTS                */
+/* TREMBLEMENT DU PARCHEMIN                 */
 /* ======================================== */
 
 @keyframes scrollShake {
 
-    0%, 100% {
-        transform: rotate(-10deg) translateX(0);
+    0%,
+    100% {
+        transform:
+                rotate(-10deg)
+                translateX(0);
     }
 
     25% {
-        transform: rotate(-7deg) translateX(-7px);
+        transform:
+                rotate(-7deg)
+                translateX(-7px);
     }
 
     75% {
-        transform: rotate(-13deg) translateX(7px);
+        transform:
+                rotate(-13deg)
+                translateX(7px);
     }
 }
+
+/* ======================================== */
+/* EXPLOSION DU PARCHEMIN                   */
+/* ======================================== */
 
 @keyframes scrollExplosion {
 
@@ -2097,6 +2449,10 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* EXPLOSION DE FUMÉE                       */
+/* ======================================== */
+
 @keyframes smokeExplosion {
 
     0% {
@@ -2114,11 +2470,18 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* EXPLOSION DE PARTICULES                  */
+/* ======================================== */
+
 @keyframes particleExplosion {
 
     from {
         opacity: 1;
-        transform: translate(0, 0) scale(1);
+
+        transform:
+                translate(0, 0)
+                scale(1);
     }
 
     to {
@@ -2133,16 +2496,26 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* APPARITION DES BONUS ET MALUS            */
+/* ======================================== */
+
 @keyframes eventReveal {
 
     0% {
         opacity: 0;
-        transform: scale(0.3) rotateY(180deg);
+
+        transform:
+                scale(0.3)
+                rotateY(180deg);
     }
 
     70% {
         opacity: 1;
-        transform: scale(1.07) rotateY(0deg);
+
+        transform:
+                scale(1.07)
+                rotateY(0deg);
     }
 
     100% {
@@ -2152,7 +2525,7 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* RESPONSIVE                               */
+/* RESPONSIVE - TÉLÉPHONES                  */
 /* ======================================== */
 
 @media (max-height: 850px) {
@@ -2205,6 +2578,10 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* RESPONSIVE - PETITS ÉCRANS               */
+/* ======================================== */
+
 @media (max-height: 700px) {
 
     .naruto-header {
@@ -2250,6 +2627,26 @@ button.selection-card:active {
     }
 }
 
+/* ======================================== */
+/* RESPONSIVE - RÉSULTATS                   */
+/* ======================================== */
+
+@media (max-width: 380px) {
+
+    #finalTeams {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .member img,
+    .member .character-fallback {
+        width: 68px;
+    }
+}
+
+/* ======================================== */
+/* RESPONSIVE - TRÈS PETITS ÉCRANS          */
+/* ======================================== */
+
 @media (max-width: 360px) {
 
     .screen {
@@ -2257,7 +2654,8 @@ button.selection-card:active {
     }
 
     .price-control {
-        grid-template-columns: 40px 1fr 25px 40px;
+        grid-template-columns:
+            40px 1fr 25px 40px;
     }
 
     .naruto-title {
@@ -2278,6 +2676,29 @@ button.selection-card:active {
 
     .selection-card-name {
         font-size: 17px;
+    }
+
+    .emblem {
+        width: 43px;
+        height: 43px;
+        font-size: 25px;
+    }
+
+    .player-input input {
+        font-size: 19px;
+        padding: 10px;
+    }
+
+    .scoreboard.trio .score strong {
+        font-size: 15px;
+    }
+
+    .scoreboard.trio .score b {
+        font-size: 18px;
+    }
+
+    .scoreboard.trio .score small {
+        font-size: 13px;
     }
 }
 
