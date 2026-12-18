@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NARUTO</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<main class="app">
+
+    <!-- FEUILLES ANIMÉES -->
+
+    <div id="leaves"></div>
+
+    <!-- ================================= -->
+    <!-- ACCUEIL                           -->
+    <!-- ================================= -->
+
+    <section id="home" class="screen active">
+
+        <div class="naruto-header">
+
+            <div class="naruto-title">
+                NARUTO
+            </div>
+
+            <div class="title-stroke"></div>
+
+            <div class="naruto-subtitle">
+                Enchères à l'aveugle
+            </div>
+
+        </div>
+
+        <div class="fighters-container">
+
+            <img src="images/logo.png"
+                 alt="Naruto contre Sasuke"
+                 class="fighters">
+
+        </div>
+
+        <button class="start-button"
+                onclick="showScreen('setup')">
+
+            COMMENCER
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- CONFIGURATION                     -->
+    <!-- ================================= -->
+
+    <section id="setup" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2>Préparer la partie</h2>
+
+        </div>
+
+        <div class="parchment">
+
+            <!-- JOUEUR 1 -->
+
+            <div class="player-input">
+
+                <div class="emblem red">炎</div>
+
+                <input type="text"
+                       id="player1"
+                       placeholder="Joueur 1"
+                       maxlength="15">
+
+            </div>
+
+            <!-- JOUEUR 2 -->
+
+            <div class="player-input">
+
+                <div class="emblem blue">水</div>
+
+                <input type="text"
+                       id="player2"
+                       placeholder="Joueur 2"
+                       maxlength="15">
+
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- RÈGLES -->
+
+            <p class="rules">
+
+                500 M par joueur
+
+                <br>
+
+                5 ninjas par équipe
+
+            </p>
+
+            <div class="separator"></div>
+
+            <!-- BONUS -->
+
+            <div class="setting">
+
+                <span>✦ Bonus</span>
+
+                <label class="switch">
+
+                    <input type="checkbox"
+                           id="bonus"
+                           aria-label="Activer les bonus">
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <!-- MALUS -->
+
+            <div class="setting">
+
+                <span>☠ Malus</span>
+
+                <label class="switch">
+
+                    <input type="checkbox"
+                           id="malus"
+                           aria-label="Activer les malus">
+
+                    <span class="slider"></span>
+
+                </label>
+
+            </div>
+
+            <div class="separator"></div>
+
+            <!-- IMPORTATION DES PERSONNAGES -->
+
+            <details class="import-section">
+
+                <summary id="characterCount">
+
+                    Personnages disponibles
+
+                </summary>
+
+                <p>
+
+                    Importer tes propres personnages.
+                    Une image par transformation.
+
+                </p>
+
+                <input type="file"
+                       id="characterImport"
+                       accept="image/png,image/jpeg,image/webp"
+                       multiple>
+
+                <button class="btn-secondary"
+                        onclick="resetCharacters()">
+
+                    Réinitialiser
+
+                </button>
+
+            </details>
+
+            <p class="error" id="setupError"></p>
+
+        </div>
+
+        <button class="btn-primary"
+                onclick="startGame()">
+
+            Lancer la partie
+
+        </button>
+
+        <button class="btn-secondary"
+                onclick="showScreen('home')">
+
+            Retour
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- TRANSITION ENTRE LES JOUEURS      -->
+    <!-- ================================= -->
+
+    <section id="transition" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2 id="transitionTitle"></h2>
+
+        </div>
+
+        <div class="subtitle"
+             id="transitionMessage">
+        </div>
+
+        <!-- SILHOUETTE DU NINJA -->
+
+        <div class="mystery-ninja">
+
+            <div class="ninja-glow"></div>
+
+            <svg viewBox="0 0 300 400"
+                 width="260"
+                 height="300"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <g fill="#030508"
+                   stroke="#32baff"
+                   stroke-width="1.5"
+                   stroke-linejoin="round">
+
+                    <!-- Écharpe -->
+
+                    <path d="M150 85
+                             Q100 45 15 90
+                             Q65 50 100 65
+                             L155 75Z"/>
+
+                    <path d="M155 85
+                             Q90 95 35 150
+                             Q45 105 150 70Z"/>
+
+                    <!-- Cheveux -->
+
+                    <path d="M120 53
+                             L105 43 L125 40
+                             L113 23 L137 32
+                             L138 10 L152 25
+                             L170 8 L168 29
+                             L193 20 L180 42
+                             L200 46 L181 60Z"/>
+
+                    <!-- Tête -->
+
+                    <ellipse cx="152"
+                             cy="58"
+                             rx="31"
+                             ry="34"/>
+
+                    <!-- Corps -->
+
+                    <path d="M125 78
+                             L105 70
+                             L115 95
+                             L85 112
+                             L100 155
+                             L115 143
+                             L110 210
+                             L85 260
+                             L130 235
+                             L150 250
+                             L175 235
+                             L220 260
+                             L193 210
+                             L188 143
+                             L205 155
+                             L220 112
+                             L185 95
+                             L195 70
+                             L175 78Z"/>
+
+                    <!-- Bras gauche -->
+
+                    <path d="M90 125
+                             L70 190
+                             L65 220
+                             L72 232
+                             L88 225
+                             L90 205
+                             L112 145Z"/>
+
+                    <!-- Bras droit -->
+
+                    <path d="M215 125
+                             L235 190
+                             L240 220
+                             L233 232
+                             L217 225
+                             L215 205
+                             L193 145Z"/>
+
+                    <!-- Jambe gauche -->
+
+                    <path d="M115 215
+                             L78 295
+                             L90 320
+                             L75 365
+                             L55 380
+                             L60 390
+                             L103 390
+                             L115 370
+                             L125 320
+                             L152 250Z"/>
+
+                    <!-- Jambe droite -->
+
+                    <path d="M185 215
+                             L222 295
+                             L210 320
+                             L225 365
+                             L245 380
+                             L240 390
+                             L197 390
+                             L185 370
+                             L175 320
+                             L148 250Z"/>
+
+                </g>
+
+                <!-- Yeux lumineux -->
+
+                <g class="glowing-eyes" fill="white">
+
+                    <path d="M132 55
+                             L148 62
+                             L137 63Z"/>
+
+                    <path d="M172 55
+                             L156 62
+                             L167 63Z"/>
+
+                </g>
+
+            </svg>
+
+            <div class="ground-shadow"></div>
+
+        </div>
+
+        <!-- NUMÉRO DE LA MANCHE -->
+
+        <div class="subtitle"
+             id="roundNumber">
+        </div>
+
+        <button class="btn-primary"
+                id="continueButton"
+                onclick="openTurn()">
+
+            Voir le ninja
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- ENCHÈRES                          -->
+    <!-- ================================= -->
+
+    <section id="auction" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2 id="activePlayer"></h2>
+
+        </div>
+
+        <!-- BUDGETS ET NOMBRE DE PERSONNAGES -->
+
+        <div class="scoreboard"
+             id="scoreboard">
+        </div>
+
+        <!-- TECHNIQUES ET MALUS ACTIFS -->
+
+        <div class="active-effects"
+             id="activeEffects">
+        </div>
+
+        <!-- CARTE DU PERSONNAGE -->
+
+        <div id="cardContainer"></div>
+
+        <!-- INVENTAIRE DES TECHNIQUES -->
+
+        <button class="btn-secondary inventory-button"
+                id="inventoryButton"
+                onclick="openInventory()">
+
+            📜 Mes techniques
+
+            <span id="inventoryCount">0</span>
+
+        </button>
+
+        <!-- PANNEAU DES ENCHÈRES -->
+
+        <div class="parchment auction-panel">
+
+            <h3 id="offerText"></h3>
+
+            <!-- MODIFICATION DU PRIX -->
+
+            <div class="price-control"
+                 id="priceControl">
+
+                <button onclick="changeBid(-5)">
+                    −
+                </button>
+
+                <input type="number"
+                       id="bidAmount"
+                       min="1"
+                       step="1"
+                       inputmode="numeric"
+                       aria-label="Montant en millions">
+
+                <span>M</span>
+
+                <button onclick="changeBid(5)">
+                    +
+                </button>
+
+            </div>
+
+            <!-- BUDGET DISPONIBLE -->
+
+            <p id="budgetInfo"></p>
+
+            <!-- PRIX APRÈS BONUS OU MALUS -->
+
+            <p id="modifiedPrice"
+               class="modified-price">
+            </p>
+
+            <!-- MESSAGE D'ERREUR -->
+
+            <p id="bidError"
+               class="error">
+            </p>
+
+            <!-- VALIDATION DE L'ENCHÈRE -->
+
+            <button class="btn-primary"
+                    id="bidButton"
+                    onclick="placeBid()">
+
+                Valider ma mise
+
+            </button>
+
+            <!-- ABANDON -->
+
+            <button class="btn-secondary"
+                    id="passButton"
+                    onclick="passBid()">
+
+                Passer
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- RÉVÉLATION DU PERSONNAGE          -->
+    <!-- ================================= -->
+
+    <section id="reveal" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2>Acquisition !</h2>
+
+        </div>
+
+        <!-- JOUEUR GAGNANT -->
+
+        <div class="subtitle"
+             id="winnerName">
+        </div>
+
+        <!-- PERSONNAGE REMPORTÉ -->
+
+        <div id="revealedCard"></div>
+
+        <!-- RÉCAPITULATIF -->
+
+        <div class="parchment">
+
+            <h3 id="purchasePrice"></h3>
+
+            <p id="remainingBudget"></p>
+
+            <p id="remainingSlots"></p>
+
+            <div id="eventMessage"></div>
+
+        </div>
+
+        <!-- PASSAGE À L'ÉVÉNEMENT -->
+
+        <button class="btn-primary"
+                id="nextButton"
+                onclick="nextRound()">
+
+            Continuer
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- PARCHEMIN MYSTÉRIEUX              -->
+    <!-- ================================= -->
+
+    <section id="mysteryEvent" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2>Parchemin mystérieux</h2>
+
+        </div>
+
+        <!-- NOM DU JOUEUR -->
+
+        <div class="subtitle"
+             id="eventPlayer">
+        </div>
+
+        <!-- MESSAGE DE CONFIDENTIALITÉ -->
+
+        <div class="parchment">
+
+            <p id="eventPrivacyMessage">
+
+                Ton adversaire doit détourner le regard.
+
+            </p>
+
+        </div>
+
+        <!-- PARCHEMIN ANIMÉ -->
+
+        <div class="event-animation">
+
+            <!-- Lumière du parchemin -->
+
+            <div class="scroll-aura"
+                 id="scrollAura">
+            </div>
+
+            <!-- Parchemin -->
+
+            <div class="mystery-scroll"
+                 id="mysteryScroll">
+
+                <div class="scroll-ribbon"></div>
+
+                <div class="scroll-symbol">
+                    ?
+                </div>
+
+            </div>
+
+            <!-- Effet de fumée -->
+
+            <div class="event-smoke"
+                 id="eventSmoke">
+            </div>
+
+            <!-- Particules -->
+
+            <div class="event-particles"
+                 id="eventParticles">
+            </div>
+
+        </div>
+
+        <div class="subtitle"
+             id="mysteryLabel">
+
+            Bonus ou malus ?
+
+        </div>
+
+        <!-- OUVERTURE DU PARCHEMIN -->
+
+        <button class="btn-primary"
+                id="openScrollButton"
+                onclick="openScroll()">
+
+            Ouvrir le parchemin
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- RÉVÉLATION DU BONUS OU MALUS      -->
+    <!-- ================================= -->
+
+    <section id="eventReveal" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2 id="eventType"></h2>
+
+        </div>
+
+        <!-- CARTE DE L'ÉVÉNEMENT -->
+
+        <div class="event-card"
+             id="eventCard">
+
+            <!-- Rareté -->
+
+            <div class="event-rarity"
+                 id="eventRarity">
+            </div>
+
+            <!-- Icône de la technique -->
+
+            <div class="event-icon"
+                 id="eventIcon">
+            </div>
+
+            <!-- Nom de la technique -->
+
+            <h2 id="eventName"></h2>
+
+            <div class="separator"></div>
+
+            <!-- Description -->
+
+            <p id="eventDescription"></p>
+
+            <!-- Résultat de l'effet -->
+
+            <p id="eventResult"></p>
+
+            <!-- Personnage éventuellement obtenu ou perdu -->
+
+            <div id="eventCharacter"></div>
+
+            <!-- État de la technique -->
+
+            <div class="event-status"
+                 id="eventStatus">
+            </div>
+
+        </div>
+
+        <!-- NOUVEAU BUDGET ET ÉQUIPE -->
+
+        <div id="eventStats"
+             class="parchment">
+        </div>
+
+        <!-- CONTINUER -->
+
+        <button class="btn-primary"
+                id="finishEventButton"
+                onclick="finishEvent()">
+
+            Continuer
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- INVENTAIRE DES TECHNIQUES         -->
+    <!-- ================================= -->
+
+    <section id="inventory" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2>Mes techniques</h2>
+
+        </div>
+
+        <!-- JOUEUR ACTUEL -->
+
+        <div class="subtitle"
+             id="inventoryPlayer">
+        </div>
+
+        <!-- TECHNIQUES DISPONIBLES -->
+
+        <div class="parchment">
+
+            <h3>Techniques disponibles</h3>
+
+            <div class="separator"></div>
+
+            <div id="inventoryList"
+                 class="inventory-list">
+            </div>
+
+            <p id="emptyInventory" hidden>
+
+                Tu ne possèdes aucune technique.
+
+            </p>
+
+        </div>
+
+        <!-- EFFETS AUTOMATIQUES -->
+
+        <div class="parchment"
+             id="automaticEffectsPanel">
+
+            <h3>Effets actifs</h3>
+
+            <div class="separator"></div>
+
+            <div id="automaticEffectsList">
+            </div>
+
+        </div>
+
+        <!-- MESSAGE D'ERREUR -->
+
+        <p class="error"
+           id="inventoryError">
+        </p>
+
+        <!-- RETOUR -->
+
+        <button class="btn-secondary"
+                onclick="closeInventory()">
+
+            Retour aux enchères
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- SÉLECTION DE PERSONNAGES          -->
+    <!-- ================================= -->
+
+    <section id="characterSelection" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2 id="selectionTitle"></h2>
+
+        </div>
+
+        <!-- NOM DE LA TECHNIQUE -->
+
+        <div class="subtitle"
+             id="selectionTechnique">
+        </div>
+
+        <!-- CONSIGNE -->
+
+        <div class="parchment">
+
+            <p id="selectionDescription">
+
+                Sélectionne un personnage.
+
+            </p>
+
+        </div>
+
+        <!-- LISTE DES PERSONNAGES -->
+
+        <div id="selectionList"
+             class="selection-list">
+        </div>
+
+        <!-- MESSAGE D'ERREUR -->
+
+        <p class="error"
+           id="selectionError">
+        </p>
+
+        <!-- ANNULATION SI AUTORISÉE -->
+
+        <button class="btn-secondary"
+                id="cancelSelectionButton"
+                onclick="cancelSelection()"
+                hidden>
+
+            Annuler
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- BYAKUGAN                          -->
+    <!-- ================================= -->
+
+    <section id="byakuganScreen" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2>Byakugan</h2>
+
+        </div>
+
+        <div class="subtitle">
+
+            Vision du futur
+
+        </div>
+
+        <div class="parchment">
+
+            <p>
+
+                Voici les prochaines cartes
+                de la réserve.
+
+            </p>
+
+        </div>
+
+        <!-- CARTES À VENIR -->
+
+        <div class="byakugan-cards"
+             id="byakuganCards">
+        </div>
+
+        <div class="subtitle">
+
+            Garde cette information secrète !
+
+        </div>
+
+        <button class="btn-primary"
+                onclick="closeByakugan()">
+
+            Retour aux enchères
+
+        </button>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- RÉSULTATS                         -->
+    <!-- ================================= -->
+
+    <section id="results" class="screen">
+
+        <div class="banner">
+
+            <div class="headband">●　影　●</div>
+
+            <h2>Équipes finales</h2>
+
+        </div>
+
+        <!-- AFFICHAGE DES DEUX ÉQUIPES -->
+
+        <div id="finalTeams"
+             class="teams">
+        </div>
+
+        <div class="subtitle">
+
+            🎲 Tirage aléatoire
+
+        </div>
+
+        <!-- HISTORIQUE DES ÉVÉNEMENTS -->
+
+        <details class="parchment"
+                 id="eventHistoryPanel"
+                 hidden>
+
+            <summary>
+
+                📜 Historique de la partie
+
+            </summary>
+
+            <div id="eventHistory"></div>
+
+        </details>
+
+        <!-- REJOUER -->
+
+        <button class="btn-primary"
+                onclick="startGame()">
+
+            Rejouer
+
+        </button>
+
+        <!-- PARAMÈTRES -->
+
+        <button class="btn-secondary"
+                onclick="showScreen('setup')">
+
+            Paramètres
+
+        </button>
+
+        <!-- MENU PRINCIPAL -->
+
+        <button class="btn-secondary"
+                onclick="showScreen('home')">
+
+            Menu principal
+
+        </button>
+
+    </section>
+
+</main>
+
+</body>
+</html>
