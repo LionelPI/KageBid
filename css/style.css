@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap');
 
 /* ======================================== */
-/* VARIABLES                                */
+/* VARIABLES                               */
 /* ======================================== */
 
 :root {
@@ -30,7 +30,7 @@
 }
 
 /* ======================================== */
-/* BASE                                     */
+/* GÉNÉRAL                                 */
 /* ======================================== */
 
 * {
@@ -71,10 +71,6 @@ input:focus-visible {
 [hidden] {
     display: none !important;
 }
-
-/* ======================================== */
-/* TEXTES                                   */
-/* ======================================== */
 
 h1,
 h2,
@@ -148,10 +144,6 @@ p {
     box-shadow: 0 0 80px #000;
 }
 
-/* ======================================== */
-/* ÉCRANS                                   */
-/* ======================================== */
-
 .screen {
     display: none;
 
@@ -177,7 +169,7 @@ p {
 }
 
 /* ======================================== */
-/* ACCUEIL                                  */
+/* ACCUEIL NARUTO                           */
 /* ======================================== */
 
 #home {
@@ -193,10 +185,6 @@ p {
             url("../images/village.png")
             center / cover no-repeat;
 }
-
-/* ======================================== */
-/* TITRE NARUTO                             */
-/* ======================================== */
 
 .naruto-header {
     position: absolute;
@@ -251,7 +239,6 @@ p {
 
     width: 85%;
     height: 24px;
-
     top: 62%;
 
     background: #00d9f5;
@@ -292,6 +279,7 @@ p {
     font-family: Georgia, serif;
     font-style: italic;
     font-weight: 900;
+
     font-size: clamp(17px, 5vw, 26px);
 
     transform: rotate(-5deg);
@@ -317,9 +305,7 @@ p {
     );
 }
 
-/* ======================================== */
-/* LOGO ANIMÉ                               */
-/* ======================================== */
+/* Naruto et Sasuke */
 
 .fighters-container {
     position: absolute;
@@ -357,9 +343,7 @@ p {
     pointer-events: none;
 }
 
-/* ======================================== */
-/* BOUTON COMMENCER                         */
-/* ======================================== */
+/* Bouton commencer */
 
 .start-button {
     position: absolute;
@@ -374,7 +358,6 @@ p {
     font-size: clamp(35px, 9vw, 48px);
 
     letter-spacing: 2px;
-
     color: #fff0c8;
 
     background: linear-gradient(
@@ -398,15 +381,33 @@ p {
     z-index: 10;
 
     clip-path: polygon(
-            2% 20%, 8% 10%, 5% 5%,
-            25% 7%, 42% 0, 48% 5%,
-            90% 2%, 86% 8%, 100% 4%,
-            97% 20%, 100% 25%, 96% 46%,
-            99% 52%, 95% 76%, 100% 82%,
-            90% 90%, 94% 98%, 65% 95%,
-            50% 100%, 28% 94%, 0 100%,
-            4% 88%, 0 80%, 3% 63%,
-            0 53%, 4% 35%, 0 34%
+            2% 20%,
+            8% 10%,
+            5% 5%,
+            25% 7%,
+            42% 0,
+            48% 5%,
+            90% 2%,
+            86% 8%,
+            100% 4%,
+            97% 20%,
+            100% 25%,
+            96% 46%,
+            99% 52%,
+            95% 76%,
+            100% 82%,
+            90% 90%,
+            94% 98%,
+            65% 95%,
+            50% 100%,
+            28% 94%,
+            0 100%,
+            4% 88%,
+            0 80%,
+            3% 63%,
+            0 53%,
+            4% 35%,
+            0 34%
     );
 
     box-shadow:
@@ -428,7 +429,7 @@ p {
 }
 
 /* ======================================== */
-/* BOUTONS PRINCIPAUX                       */
+/* BOUTONS                                  */
 /* ======================================== */
 
 .btn-primary,
@@ -464,12 +465,19 @@ p {
     transform: rotate(-1deg);
 
     clip-path: polygon(
-            4% 3%, 98% 0,
-            96% 9%, 100% 13%,
-            98% 84%, 93% 88%,
-            97% 97%, 1% 100%,
-            4% 88%, 0 86%,
-            2% 17%, 0 13%, 6% 9%
+            4% 3%,
+            98% 0,
+            96% 9%,
+            100% 13%,
+            98% 84%,
+            93% 88%,
+            97% 97%,
+            1% 100%,
+            4% 88%,
+            0 86%,
+            2% 17%,
+            0 13%,
+            6% 9%
     );
 
     box-shadow: inset 0 0 0 3px #261516;
@@ -504,7 +512,7 @@ p {
 }
 
 /* ======================================== */
-/* BANNIÈRES                                */
+/* BANDEAUX ET SOUS-TITRES                  */
 /* ======================================== */
 
 .banner {
@@ -525,7 +533,6 @@ p {
     border-bottom: 4px ridge #c78142;
 
     border-radius: 8px;
-
     box-shadow: 0 6px 10px #0005;
 
     transform: rotate(-1deg);
@@ -607,7 +614,6 @@ p {
     flex-direction: column;
 
     gap: 17px;
-
     padding: 26px 18px;
 
     background:
@@ -669,68 +675,12 @@ p {
 .separator {
     width: 100%;
     height: 2px;
+
     background: #79533170;
 }
 
 /* ======================================== */
-/* SÉLECTION DU NOMBRE DE JOUEURS           */
-/* ======================================== */
-
-.player-count {
-    border: 0;
-    min-width: 0;
-}
-
-.player-count legend {
-    margin: 0 auto 8px;
-
-    font-family: "Bangers", Impact, sans-serif;
-    font-size: 24px;
-}
-
-.modes {
-    display: flex;
-    gap: 8px;
-}
-
-.modes button {
-    flex: 1;
-
-    padding: 7px;
-
-    border-radius: 7px;
-    border: 2px solid var(--brown);
-
-    background: #fff1d2;
-
-    color: var(--black);
-
-    font-family: "Bangers", Impact, sans-serif;
-    font-size: 25px;
-
-    transition: 0.2s;
-}
-
-.modes button:hover {
-    filter: brightness(1.08);
-}
-
-.modes button:active {
-    transform: scale(0.95);
-}
-
-.modes button[aria-pressed="true"] {
-    background: linear-gradient(
-            120deg,
-            #ffb000,
-            #ff6400
-    );
-
-    box-shadow: 0 3px var(--brown);
-}
-
-/* ======================================== */
-/* CONFIGURATION DES JOUEURS                */
+/* CONFIGURATION                            */
 /* ======================================== */
 
 .player-input {
@@ -755,28 +705,12 @@ p {
     border-radius: 50%;
 }
 
-/* JOUEUR 1 */
-
 .red {
     color: #b6222d;
 }
 
-/* JOUEUR 2 */
-
 .blue {
     color: #155bae;
-}
-
-/* JOUEUR 3 */
-
-.green {
-    color: #116343;
-}
-
-/* JOUEUR 4 */
-
-.purple {
-    color: #76318d;
 }
 
 .player-input input {
@@ -804,10 +738,6 @@ p {
     letter-spacing: 1px;
 }
 
-/* ======================================== */
-/* PARAMÈTRES BONUS ET MALUS                */
-/* ======================================== */
-
 .setting {
     display: flex;
     align-items: center;
@@ -822,8 +752,11 @@ p {
     font-size: 24px;
 }
 
+/* Interrupteurs */
+
 .switch {
     position: relative;
+
     width: 65px;
     height: 32px;
 }
@@ -844,7 +777,6 @@ p {
     border: 2px solid #38251b;
 
     cursor: pointer;
-
     transition: 0.3s;
 }
 
@@ -860,7 +792,6 @@ p {
     bottom: 2px;
 
     background: #fff2d6;
-
     border-radius: 50%;
 
     transition: 0.3s;
@@ -878,9 +809,7 @@ p {
     outline: 3px solid var(--blue);
 }
 
-/* ======================================== */
-/* IMPORTATION DES PERSONNAGES              */
-/* ======================================== */
+/* Importation */
 
 .import-section {
     font-size: 18px;
@@ -903,7 +832,7 @@ summary {
 }
 
 /* ======================================== */
-/* SILHOUETTE MYSTÉRIEUSE                   */
+/* SILHOUETTE DU NINJA                      */
 /* ======================================== */
 
 .mystery-ninja {
@@ -917,7 +846,6 @@ summary {
     height: 320px;
 
     flex-shrink: 0;
-
     pointer-events: none;
 }
 
@@ -968,7 +896,6 @@ summary {
 
 .ground-shadow {
     position: absolute;
-
     bottom: 0;
 
     width: 170px;
@@ -984,38 +911,16 @@ summary {
 }
 
 /* ======================================== */
-/* TABLEAU DES BUDGETS                      */
+/* TABLEAU DES SCORES                       */
 /* ======================================== */
 
 .scoreboard {
     display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     width: 100%;
-
     gap: 10px;
 }
-
-/* MODE 3 JOUEURS */
-
-.scoreboard.trio {
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 5px;
-}
-
-.scoreboard.trio .score {
-    padding: 6px 2px;
-}
-
-.trio .score strong {
-    font-size: 17px;
-}
-
-/* MODE 2 ET 4 JOUEURS */
 
 .score {
     background: #fff0d2ed;
@@ -1028,29 +933,13 @@ summary {
     overflow-wrap: anywhere;
 }
 
-/* JOUEUR ACTUEL */
-
 .score.current {
     border-color: var(--orange);
-
     box-shadow: 0 0 12px #ffb000;
 }
 
-/* ÉQUIPE COMPLÈTE */
-
-.score.done {
-    background: #d0edc9;
-}
-
-/* JOUEUR AYANT PASSÉ */
-
-.score.out {
-    background: #dfd6c7;
-}
-
 .score strong,
-.score b,
-.score small {
+.score b {
     display: block;
 }
 
@@ -1083,7 +972,6 @@ summary {
     position: relative;
 
     width: min(100%, 270px);
-
     aspect-ratio: 1 / 1.15;
 
     border: 6px ridge var(--gold);
@@ -1119,7 +1007,6 @@ summary {
     font-weight: bold;
 
     color: #fff1cc;
-
     text-shadow: 4px 5px #0005;
 }
 
@@ -1130,7 +1017,6 @@ summary {
     left: 0;
 
     width: 100%;
-
     padding: 10px;
 
     background: linear-gradient(
@@ -1146,13 +1032,10 @@ summary {
     font-size: 27px;
 
     letter-spacing: 1px;
-
     overflow-wrap: anywhere;
 }
 
-/* ======================================== */
-/* CARTE CACHÉE                             */
-/* ======================================== */
+/* Carte cachée */
 
 .mystery {
     display: grid;
@@ -1170,9 +1053,7 @@ summary {
 .mystery::before,
 .mystery::after {
     content: "";
-
     position: absolute;
-
     aspect-ratio: 1;
 }
 
@@ -1213,9 +1094,7 @@ summary {
 
 .price-control {
     display: grid;
-
-    grid-template-columns:
-        52px 1fr 32px 52px;
+    grid-template-columns: 52px 1fr 32px 52px;
 
     gap: 7px;
 
@@ -1273,7 +1152,6 @@ input::-webkit-outer-spin-button {
 
 .modified-price {
     padding: 7px;
-
     border-radius: 6px;
 
     background: #82501922;
@@ -1283,7 +1161,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* BOUTON INVENTAIRE                        */
+/* BOUTON D'INVENTAIRE                      */
 /* ======================================== */
 
 .inventory-button {
@@ -1323,7 +1201,6 @@ input::-webkit-outer-spin-button {
     background: var(--orange);
 
     color: white;
-
     font-size: 20px;
 }
 
@@ -1336,25 +1213,9 @@ input::-webkit-outer-spin-button {
 
     display: flex;
     flex-wrap: wrap;
+
     justify-content: center;
-
     gap: 7px;
-
-    font-size: 18px;
-    font-weight: 700;
-
-    overflow-wrap: anywhere;
-}
-
-.active-effects:not(:empty) {
-    padding: 8px 12px;
-
-    background: #14213dea;
-
-    border: 1px solid var(--gold);
-    border-radius: 12px;
-
-    color: white;
 }
 
 .effect-badge {
@@ -1382,7 +1243,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* ÉVÉNEMENTS                               */
+/* BONUS ET MALUS                           */
 /* ======================================== */
 
 .event {
@@ -1407,15 +1268,15 @@ input::-webkit-outer-spin-button {
     border: 2px solid #a52929;
 }
 
+/* ======================================== */
+/* PARCHEMIN MYSTÉRIEUX                     */
+/* ======================================== */
+
 #mysteryEvent,
 #eventReveal {
     background: rgba(4, 10, 25, 0.55);
     backdrop-filter: blur(3px);
 }
-
-/* ======================================== */
-/* PARCHEMIN MYSTÉRIEUX                     */
-/* ======================================== */
 
 .event-animation {
     position: relative;
@@ -1439,17 +1300,17 @@ input::-webkit-outer-spin-button {
     display: grid;
     place-items: center;
 
-    background: linear-gradient(
-            180deg,
-            #9b6128,
-            #ffdf9f 15%,
-            #fff0c5 45%,
-            #e4b776 80%,
-            #8b4e1d
-    );
+    background:
+            linear-gradient(
+                    180deg,
+                    #9b6128,
+                    #ffdf9f 15%,
+                    #fff0c5 45%,
+                    #e4b776 80%,
+                    #8b4e1d
+            );
 
     border: 3px solid #3d2c20;
-
     border-left: 28px double #182349;
     border-right: 28px double #182349;
 
@@ -1505,6 +1366,8 @@ input::-webkit-outer-spin-button {
     box-shadow: 0 5px 10px #0005;
 }
 
+/* Aura du parchemin */
+
 .scroll-aura {
     position: absolute;
 
@@ -1523,6 +1386,8 @@ input::-webkit-outer-spin-button {
     animation: auraPulse 2s infinite ease-in-out;
 }
 
+/* Animation lors de l'ouverture */
+
 .mystery-scroll.opening {
     animation: scrollShake 0.15s infinite;
 }
@@ -1531,9 +1396,7 @@ input::-webkit-outer-spin-button {
     animation: scrollExplosion 0.6s forwards;
 }
 
-/* ======================================== */
-/* FUMÉE ET PARTICULES                      */
-/* ======================================== */
+/* Fumée */
 
 .event-smoke {
     position: absolute;
@@ -1553,7 +1416,6 @@ input::-webkit-outer-spin-button {
     opacity: 0;
 
     pointer-events: none;
-
     z-index: 5;
 }
 
@@ -1561,18 +1423,18 @@ input::-webkit-outer-spin-button {
     animation: smokeExplosion 0.8s ease-out forwards;
 }
 
+/* Particules */
+
 .event-particles {
     position: absolute;
     inset: 0;
 
     pointer-events: none;
-
     z-index: 6;
 }
 
 .event-particle {
     position: absolute;
-
     top: 50%;
     left: 50%;
 
@@ -1611,7 +1473,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* CARTE BONUS OU MALUS                     */
+/* CARTE DE RÉVÉLATION                      */
 /* ======================================== */
 
 .event-card {
@@ -1635,15 +1497,13 @@ input::-webkit-outer-spin-button {
             #080d1d
     );
 
-    border: 4px solid
-    var(--rarity, var(--rarity-color, var(--gold)));
-
+    border: 4px solid var(--rarity-color, var(--gold));
     border-radius: 20px;
 
     color: white;
 
     box-shadow:
-            0 0 25px var(--rarity, var(--rarity-color, var(--gold))),
+            0 0 25px var(--rarity-color, var(--gold)),
             inset 0 0 20px #ffffff10;
 
     animation: eventReveal 0.7s ease-out;
@@ -1658,17 +1518,16 @@ input::-webkit-outer-spin-button {
     font-size: 25px;
 
     letter-spacing: 3px;
-
     text-transform: uppercase;
 
-    color: var(--rarity, var(--rarity-color, var(--gold)));
+    color: var(--rarity-color, var(--gold));
 }
 
 .event-icon {
     font-size: 75px;
 
     filter: drop-shadow(
-            0 0 12px var(--rarity, var(--gold))
+            0 0 12px var(--rarity-color, var(--gold))
     );
 
     animation: floating 2.5s infinite ease-in-out;
@@ -1728,7 +1587,7 @@ input::-webkit-outer-spin-button {
 }
 
 /* ======================================== */
-/* INVENTAIRE                               */
+/* INVENTAIRE DES TECHNIQUES                */
 /* ======================================== */
 
 #inventory {
@@ -1742,7 +1601,6 @@ input::-webkit-outer-spin-button {
     flex-direction: column;
 
     width: 100%;
-
     gap: 12px;
 }
 
@@ -1751,6 +1609,7 @@ input::-webkit-outer-spin-button {
 
     display: flex;
     flex-direction: column;
+
     align-items: center;
 
     gap: 10px;
@@ -1796,11 +1655,6 @@ input::-webkit-outer-spin-button {
     font-size: 19px;
 }
 
-.technique-button {
-    white-space: normal;
-    overflow-wrap: anywhere;
-}
-
 #emptyInventory {
     font-size: 19px;
     color: #77512d;
@@ -1828,9 +1682,7 @@ input::-webkit-outer-spin-button {
     width: 100%;
 
     display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 15px;
 }
@@ -1839,7 +1691,6 @@ input::-webkit-outer-spin-button {
     position: relative;
 
     width: 100%;
-    min-width: 0;
 
     display: flex;
     flex-direction: column;
@@ -1872,12 +1723,10 @@ button.selection-card:active {
 .selection-card img,
 .selection-card .character-fallback {
     width: 100%;
-
     aspect-ratio: 1;
     height: auto;
 
     object-fit: cover;
-
     font-size: 55px;
 }
 
@@ -1904,42 +1753,6 @@ button.selection-card:active {
     transform: scale(1.03);
 }
 
-#selectionList .selection-card img {
-    object-fit: contain;
-}
-
-/* ======================================== */
-/* SÉLECTION D'UN ADVERSAIRE                */
-/* ======================================== */
-
-#selectionList.targets {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr);
-
-    width: 100%;
-
-    gap: 15px;
-}
-
-#selectionList.targets button {
-    width: 100%;
-    height: auto;
-
-    min-height: 54px;
-
-    white-space: normal;
-
-    overflow-wrap: anywhere;
-}
-
-#selectionList.targets button:hover {
-    border-color: var(--orange);
-
-    box-shadow: 0 0 12px #ff990088;
-}
-
 /* ======================================== */
 /* BYAKUGAN                                 */
 /* ======================================== */
@@ -1956,80 +1769,19 @@ button.selection-card:active {
     box-shadow: 0 0 25px #ad78ff99;
 }
 
-#byakuganCards {
-    display: grid;
+.byakugan-cards .selection-card {
+    border-color: #d7bbff;
 
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 12px;
-
-    width: 100%;
-    max-width: 450px;
-
-    margin: 0 auto;
-}
-
-#byakuganCards .selection-card {
-    width: 100%;
-    min-width: 0;
-    height: auto;
-
-    border: 3px solid #d7bbff;
-    border-radius: 14px;
-
-    background: #17152e;
-
-    overflow: hidden;
-
-    box-shadow: 0 0 15px #9966ff;
+    box-shadow:
+            0 0 15px #9966ff,
+            0 0 30px #b983ff55;
 
     animation: cardEntry 0.7s ease-out;
 }
 
-#byakuganCards .selection-card:nth-child(2) {
+.byakugan-cards .selection-card:nth-child(2) {
     animation-delay: 0.2s;
     animation-fill-mode: backwards;
-}
-
-#byakuganCards img {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    aspect-ratio: 1 / 1;
-
-    object-fit: contain;
-}
-
-#byakuganCards .selection-card-name {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 55px;
-
-    flex: 1;
-
-    margin: 0;
-    padding: 8px;
-
-    background: linear-gradient(
-            135deg,
-            #fff0ce,
-            #e8bd80
-    );
-
-    color: #201719;
-
-    font-family: "Bangers", Impact, sans-serif;
-    font-size: clamp(15px, 4.5vw, 22px);
-
-    text-align: center;
-
-    overflow-wrap: anywhere;
 }
 
 /* ======================================== */
@@ -2040,9 +1792,7 @@ button.selection-card:active {
     width: 100%;
 
     display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 12px;
 }
@@ -2068,23 +1818,7 @@ button.selection-card:active {
 .team h3 {
     font-size: 24px;
     margin-bottom: 12px;
-
-    overflow-wrap: anywhere;
 }
-
-/* ÉQUIPE 3 SUR TOUTE LA LARGEUR */
-
-#finalTeams.trio .team:last-child {
-    grid-column: 1 / -1;
-}
-
-#finalTeams.trio .team:last-child .member img {
-    max-width: 78px;
-}
-
-/* ======================================== */
-/* MEMBRES DES ÉQUIPES                      */
-/* ======================================== */
 
 .member {
     display: flex;
@@ -2108,7 +1842,6 @@ button.selection-card:active {
     object-fit: cover;
 
     font-size: 30px;
-
     flex-shrink: 0;
 }
 
@@ -2117,7 +1850,6 @@ button.selection-card:active {
     min-width: 0;
 
     padding: 4px;
-
     overflow-wrap: anywhere;
 }
 
@@ -2133,7 +1865,7 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* HISTORIQUE DES ÉVÉNEMENTS                */
+/* HISTORIQUE DE LA PARTIE                  */
 /* ======================================== */
 
 #eventHistoryPanel summary {
@@ -2147,16 +1879,13 @@ button.selection-card:active {
     flex-direction: column;
 
     gap: 10px;
-
     margin-top: 15px;
 }
 
-.history-item,
-#eventHistory p {
+.history-item {
     padding: 12px;
 
     text-align: left;
-
     font-size: 18px;
     font-weight: 600;
 
@@ -2179,40 +1908,21 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* GESTION DES TEXTES LONGS                 */
-/* ======================================== */
-
-#transitionMessage,
-#eventPrivacyMessage,
-.team h3,
-.banner h2,
-#offerText,
-#selectionList button,
-#eventPlayer,
-#winnerName {
-    overflow-wrap: anywhere;
-    max-width: 100%;
-}
-
-/* ======================================== */
 /* FEUILLES ANIMÉES                         */
 /* ======================================== */
 
 #leaves {
     position: absolute;
-
     inset: 0;
 
     overflow: hidden;
 
     pointer-events: none;
-
     z-index: 4;
 }
 
 .leaf {
     position: absolute;
-
     top: -30px;
 
     width: 12px;
@@ -2230,7 +1940,7 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* ANIMATION APPARITION DES ÉCRANS          */
+/* ANIMATIONS GÉNÉRALES                     */
 /* ======================================== */
 
 @keyframes screenAppear {
@@ -2245,10 +1955,6 @@ button.selection-card:active {
         transform: translateY(0);
     }
 }
-
-/* ======================================== */
-/* ANIMATION DU TITRE                       */
-/* ======================================== */
 
 @keyframes titleEntrance {
 
@@ -2268,10 +1974,6 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* ANIMATION DU LOGO                        */
-/* ======================================== */
-
 @keyframes fightersEntrance {
 
     from {
@@ -2285,38 +1987,22 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* ANIMATION DU BOUTON COMMENCER            */
-/* ======================================== */
-
 @keyframes buttonEntrance {
 
-    0%,
-    60% {
+    0%, 60% {
         opacity: 0;
-
-        transform:
-                translateY(100px)
-                rotate(-2deg);
+        transform: translateY(100px) rotate(-2deg);
     }
 
     100% {
         opacity: 1;
-
-        transform:
-                translateY(0)
-                rotate(-2deg);
+        transform: translateY(0) rotate(-2deg);
     }
 }
 
-/* ======================================== */
-/* ANIMATION FLOTTANTE                      */
-/* ======================================== */
-
 @keyframes floating {
 
-    0%,
-    100% {
+    0%, 100% {
         translate: 0 0;
     }
 
@@ -2325,56 +2011,34 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* ANIMATION DES CARTES                     */
-/* ======================================== */
-
 @keyframes cardEntry {
 
     from {
         opacity: 0;
-
-        transform:
-                rotateY(90deg)
-                scale(0.8);
+        transform: rotateY(90deg) scale(0.8);
     }
 
     to {
         opacity: 1;
-
-        transform:
-                rotateY(0)
-                scale(1);
+        transform: rotateY(0) scale(1);
     }
 }
-
-/* ======================================== */
-/* ANIMATION DES FEUILLES                   */
-/* ======================================== */
 
 @keyframes fall {
 
     from {
-        transform:
-                translate(0, -30px)
-                rotate(0deg);
+        transform: translate(0, -30px) rotate(0deg);
     }
 
     to {
-        transform:
-                translate(-120px, 120dvh)
-                rotate(720deg);
+        transform: translate(-120px, 120dvh)
+        rotate(720deg);
     }
 }
 
-/* ======================================== */
-/* ANIMATION DE L'AURA                      */
-/* ======================================== */
-
 @keyframes auraPulse {
 
-    0%,
-    100% {
+    0%, 100% {
         opacity: 0.6;
         transform: scale(0.95);
     }
@@ -2385,14 +2049,9 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* ANIMATION DES YEUX                       */
-/* ======================================== */
-
 @keyframes eyesPulse {
 
-    0%,
-    100% {
+    0%, 100% {
         opacity: 0.7;
     }
 
@@ -2402,34 +2061,23 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* TREMBLEMENT DU PARCHEMIN                 */
+/* ANIMATIONS DES ÉVÉNEMENTS                */
 /* ======================================== */
 
 @keyframes scrollShake {
 
-    0%,
-    100% {
-        transform:
-                rotate(-10deg)
-                translateX(0);
+    0%, 100% {
+        transform: rotate(-10deg) translateX(0);
     }
 
     25% {
-        transform:
-                rotate(-7deg)
-                translateX(-7px);
+        transform: rotate(-7deg) translateX(-7px);
     }
 
     75% {
-        transform:
-                rotate(-13deg)
-                translateX(7px);
+        transform: rotate(-13deg) translateX(7px);
     }
 }
-
-/* ======================================== */
-/* EXPLOSION DU PARCHEMIN                   */
-/* ======================================== */
 
 @keyframes scrollExplosion {
 
@@ -2449,10 +2097,6 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* EXPLOSION DE FUMÉE                       */
-/* ======================================== */
-
 @keyframes smokeExplosion {
 
     0% {
@@ -2470,18 +2114,11 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* EXPLOSION DE PARTICULES                  */
-/* ======================================== */
-
 @keyframes particleExplosion {
 
     from {
         opacity: 1;
-
-        transform:
-                translate(0, 0)
-                scale(1);
+        transform: translate(0, 0) scale(1);
     }
 
     to {
@@ -2496,26 +2133,16 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* APPARITION DES BONUS ET MALUS            */
-/* ======================================== */
-
 @keyframes eventReveal {
 
     0% {
         opacity: 0;
-
-        transform:
-                scale(0.3)
-                rotateY(180deg);
+        transform: scale(0.3) rotateY(180deg);
     }
 
     70% {
         opacity: 1;
-
-        transform:
-                scale(1.07)
-                rotateY(0deg);
+        transform: scale(1.07) rotateY(0deg);
     }
 
     100% {
@@ -2525,7 +2152,7 @@ button.selection-card:active {
 }
 
 /* ======================================== */
-/* RESPONSIVE - TÉLÉPHONES                  */
+/* RESPONSIVE                               */
 /* ======================================== */
 
 @media (max-height: 850px) {
@@ -2578,10 +2205,6 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* RESPONSIVE - PETITS ÉCRANS               */
-/* ======================================== */
-
 @media (max-height: 700px) {
 
     .naruto-header {
@@ -2627,26 +2250,6 @@ button.selection-card:active {
     }
 }
 
-/* ======================================== */
-/* RESPONSIVE - RÉSULTATS                   */
-/* ======================================== */
-
-@media (max-width: 380px) {
-
-    #finalTeams {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .member img,
-    .member .character-fallback {
-        width: 68px;
-    }
-}
-
-/* ======================================== */
-/* RESPONSIVE - TRÈS PETITS ÉCRANS          */
-/* ======================================== */
-
 @media (max-width: 360px) {
 
     .screen {
@@ -2654,8 +2257,7 @@ button.selection-card:active {
     }
 
     .price-control {
-        grid-template-columns:
-            40px 1fr 25px 40px;
+        grid-template-columns: 40px 1fr 25px 40px;
     }
 
     .naruto-title {
@@ -2677,29 +2279,6 @@ button.selection-card:active {
     .selection-card-name {
         font-size: 17px;
     }
-
-    .emblem {
-        width: 43px;
-        height: 43px;
-        font-size: 25px;
-    }
-
-    .player-input input {
-        font-size: 19px;
-        padding: 10px;
-    }
-
-    .scoreboard.trio .score strong {
-        font-size: 15px;
-    }
-
-    .scoreboard.trio .score b {
-        font-size: 18px;
-    }
-
-    .scoreboard.trio .score small {
-        font-size: 13px;
-    }
 }
 
 /* ======================================== */
@@ -2715,3 +2294,203 @@ button.selection-card:active {
         transition: none !important;
     }
 }
+
+/* ======================================== */
+/* BYAKUGAN - AFFICHAGE DES CARTES          */
+/* ======================================== */
+
+#byakuganCards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+#byakuganCards .selection-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    border: 3px solid #d7bbff;
+    border-radius: 14px;
+
+    background: #17152e;
+    overflow: hidden;
+
+    box-shadow: 0 0 15px #9966ff;
+}
+
+#byakuganCards img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
+#byakuganCards .selection-card-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 55px;
+    flex: 1;
+
+    margin: 0;
+    padding: 8px;
+
+    background: linear-gradient(
+            135deg,
+            #fff0ce,
+            #e8bd80
+    );
+
+    color: #201719;
+    font-family: "Bangers", Impact, sans-serif;
+    font-size: clamp(15px, 4.5vw, 22px);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Parties locales de 2 à 4 joueurs */
+.player-count { border: 0; min-width: 0; }
+.player-count legend { margin: 0 auto 8px; font: 24px Bangers, Impact, sans-serif; }
+.modes { display: flex; gap: 8px; }
+.modes button {
+    flex: 1; padding: 7px; border-radius: 7px; border: 2px solid var(--brown);
+    background: #fff1d2; color: var(--black); font: 25px Bangers, Impact, sans-serif;
+}
+.modes button[aria-pressed=true] {
+    background: linear-gradient(120deg,#ffb000,#ff6400);
+    box-shadow: 0 3px var(--brown);
+}
+.green { color: #116343; }
+.purple { color: #76318d; }
+.scoreboard.trio { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+.scoreboard.trio .score { padding: 6px 2px; }
+.trio .score strong { font-size: 17px; }
+.score.done { background: #d0edc9; }
+.score.out { background: #dfd6c7; }
+.score small { display:block; }
+#transitionMessage, #eventPrivacyMessage, .team h3, .banner h2, #offerText,
+#selectionList button, #eventPlayer, #winnerName { overflow-wrap: anywhere; max-width: 100%; }
+#selectionList.targets { grid-template-columns: minmax(0,1fr); }
+#selectionList.targets button { white-space: normal; height: auto; min-height: 54px; }
+#selectionList .selection-card img { object-fit: contain; }
+#finalTeams.trio .team:last-child { grid-column: 1/-1; }
+#finalTeams.trio .team:last-child .member img { max-width: 78px; }
+@media (max-width: 380px) {
+    #finalTeams { grid-template-columns: minmax(0,1fr); }
+    .member img, .member .character-fallback { width: 68px; }
+}
+
+/* KageBid – affichage mobile, version 2 à 4 joueurs */
+.screen:where(:not(#home)) {
+    padding: max(16px, env(safe-area-inset-top)) 4% max(14px, env(safe-area-inset-bottom));
+    gap: clamp(10px, 2dvh, 20px);
+}
+.screen .banner {padding: 13px 6px 6px; border-width: 3px}
+.screen .headband {top:-12px; width:84px; font-size:12px; padding:2px}
+.screen .banner h2 {font-size:clamp(20px, min(6.6vw,3.8dvh),31px); line-height:1.05}
+.screen .subtitle {font-size:clamp(16px,2.9dvh,23px); padding:5px 9px}
+.screen .parchment {padding:14px 3%; gap:clamp(5px,1.1dvh,12px)}
+.screen .parchment::before,.screen .parchment::after {height:9px; width:103%; left:-2%}
+.screen .parchment::before {top:-7px}
+.screen .parchment::after {bottom:-7px}
+.screen :is(.btn-primary,.btn-secondary) {
+    min-height:44px; padding:6px 9px; font-size:clamp(17px,min(5.4vw,3.2dvh),25px);
+    letter-spacing:.4px; line-height:1.12;
+}
+.screen .btn-secondary {font-size:clamp(16px,2.7dvh,21px)}
+.screen h3 {font-size:clamp(17px,3dvh,24px)}
+.screen p {font-size:clamp(14px,2.4dvh,19px)}
+/* Deux colonnes pour les options et les actions */
+#setup.active, #auction .auction-panel {
+    display:grid; grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);
+    align-content:space-evenly; justify-items:center; column-gap:7px;
+}
+#setup > :is(.banner,.parchment), .auction-panel > :not(button),
+.auction-panel:has(> button[hidden]) > button {grid-column:1/-1; width:100%}
+#setup .parchment {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#setup .parchment > :not(.setting) {grid-column:1/-1}
+#setup .separator {display:none}
+#setup legend {font-size:clamp(16px,2.9dvh,22px);margin-bottom:4px}
+#setup .modes button,#setup .player-input input {
+    height:clamp(36px,6.4dvh,52px); padding:3px 8px; font-size:clamp(16px,2.8dvh,22px)
+}
+#setup .emblem {width:34px;height:34px;font-size:19px;border-width:2px}
+#setup .rules {font-size:clamp(15px,2.65dvh,21px);line-height:1.1;padding:4px;border-block:1px solid #86552f66}
+#setup .setting {font-size:clamp(14px,4.4vw,20px);padding:4px;min-height:40px}
+#setup .switch {width:44px;height:24px;flex:none}
+#setup .slider::before {width:16px;height:16px}
+#setup input:checked + .slider::before {transform:translateX(20px)}
+#setup .import-section {font-size:clamp(13px,2.25dvh,17px);min-width:0}
+#setup summary {padding:5px 0}
+#setup input[type=file] {max-width:100%}
+/* Les portraits utilisent la hauteur restante après les commandes. */
+#auction, #reveal {height:100dvh;justify-content:flex-start;gap:clamp(7px,1.35dvh,15px)}
+#auction > *, #reveal > * {flex:none}
+#auction #cardContainer, #reveal #revealedCard {
+    flex:1 0 100px; container-type:size; align-items:center;
+}
+#auction .card, #reveal .card {
+    display:flex; flex-direction:column; justify-content:center;align-items:center;
+    width: min(100%,100cqh); height:100%; max-height:125cqw;
+    border-width:4px; border-radius:14px;aspect-ratio:auto;
+}
+#auction .card img, #reveal .card img {
+    object-fit:contain; min-height:0;flex:1 1 0; width:100%;height:0;
+}
+#auction .character-fallback, #reveal .character-fallback {min-height:0;flex:1;font-size:min(22cqw,40cqh)}
+#auction .card-name, #reveal .card-name {
+    position:static; padding:4px; font-size:clamp(14px,2.6dvh,21px);line-height:1.1;
+}
+#auction:has(#passButton[hidden]) .card:has(img) .card-name {display:none}
+#auction .mystery {width:min(85%,80cqh);max-height:100cqw}
+#auction .mystery span {font-size:min(46cqh,30cqw)}
+#auction .scoreboard {gap:4px}
+#auction .score {padding:3px 1px;line-height:1.08}
+#auction .score :is(strong,b) {font-size:clamp(14px,2.4dvh,20px)}
+#auction .score small {font-size:clamp(12px,2dvh,16px)}
+#auction .scoreboard:not(.trio) .score {
+    display:grid; grid-template-columns:1fr auto;align-items:center;padding:4px;column-gap:3px
+}
+#auction .scoreboard:not(.trio) small {grid-column:1/-1}
+#auction .auction-panel {row-gap:5px;padding:10px 3%}
+#auction .price-control {grid-template-columns:44px minmax(0,1fr) 20px 44px}
+#auction .price-control :is(input,button) {height:44px;font-size:23px;padding:1px}
+#auction .price-control span {font-size:20px}
+#auction :is(#budgetInfo,#bidError,#modifiedPrice,#activeEffects) {font-size:clamp(13px,2.2dvh,17px);line-height:1.12;padding:0}
+#auction #inventoryButton {padding:3px;min-height:40px;margin-bottom:3px}
+#auction #inventoryCount {font-size:16px;padding:2px 7px}
+#auction #bidButton {font-size:clamp(16px,4.8vw,22px)}
+#reveal .parchment {gap:4px}
+#reveal #nextButton {margin-top:4px}
+#eventReveal .event-card {padding:12px;gap:clamp(6px,1.5dvh,15px)}
+#eventReveal #eventIcon {font-size:clamp(34px,9dvh,80px);line-height:1}
+#eventReveal #eventName {font-size:clamp(21px,4dvh,32px)}
+#eventReveal :is(#eventRarity,#eventResult) {font-size:clamp(18px,3.4dvh,26px)}
+#eventReveal #eventDescription,#eventReveal #eventStats {font-size:clamp(16px,2.65dvh,21px)}
+#eventReveal #eventCharacter .card {width:min(16dvh,130px)}
+#eventReveal #eventCharacter .card-name {font-size:13px;padding:2px}
+#leaves {pointer-events:none;opacity:.45}
+@media (max-height:650px) {
+    #setup {row-gap:10px}
+    #setup .parchment {gap:5px;padding-block:10px}
+    #auction .score {padding-block:2px}
+    #auction .auction-panel {row-gap:3px}
+    #auction .banner {padding-block:11px 4px}
+    #eventReveal .event-card {gap:5px}
+}
+/* Les illustrations du jeu sont carrées. */
+#auction:has(#passButton[hidden]) .card:has(img) {
+    max-height:100cqw;
+}
+#auction #cardContainer:has(.card img) {justify-content:center}
+#auction #activeEffects:not(:empty) {
+    color:var(--white); background:#10162eed; padding:3px; border-radius:6px;
+}
+.screen .btn-primary {-webkit-text-stroke:.45px #261211; text-shadow:1px 2px #241516}
