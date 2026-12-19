@@ -576,23 +576,34 @@ function showTransition() {
 
     const player = getPlayer();
 
+    // Nettoyer les anciennes cartes
+
     $("cardContainer").replaceChildren();
+
     $("revealedCard").replaceChildren();
+
+    // Numéro de la manche
 
     write(
         "roundNumber",
         "Manche " + round
     );
 
+    // Prénom du joueur actif
+
     write(
         "transitionTitle",
-        "À toi, " + player.name
+        player.name
     );
+
+    // Message pour les autres joueurs
 
     write(
         "transitionMessage",
         privacy(player)
     );
+
+    // Bouton de continuation
 
     write(
         "continueButton",
@@ -601,7 +612,33 @@ function showTransition() {
             : "Voir l'enchère"
     );
 
+    // Afficher la transition
+
     showScreen("transition");
+
+    // Adapter la taille du prénom
+
+    const title = $("transitionTitle");
+
+    title.style.fontSize = "";
+
+    let size = parseFloat(
+        window.getComputedStyle(title).fontSize
+    );
+
+    title.style.whiteSpace = "nowrap";
+
+    while (
+        title.scrollWidth > title.clientWidth &&
+        size > 18
+        ) {
+
+        size -= 2;
+
+        title.style.fontSize = size + "px";
+    }
+
+    title.style.whiteSpace = "normal";
 }
 
 // ==========================================
@@ -2946,3 +2983,359 @@ function displayResults() {
 
     showScreen("results");
 }
+
+// ==========================================
+// ANIMATION DU GENJUTSU D'ITACHI
+// ==========================================
+
+function initGenjutsu() {
+
+    const container = document.querySelector(
+        "#transition .itachi-container"
+    );
+
+    if (!container) return;
+
+    // Éviter les doublons
+
+    if (container.querySelector(".genjutsu-wave")) {
+        return;
+    }
+
+    // Ondes de genjutsu
+
+    for (let i = 0; i < 2; i++) {
+
+        const wave = document.createElement("div");
+
+        wave.className = "genjutsu-wave";
+
+        wave.style.animationDelay =
+            -(i * 1.5) + "s";
+
+        container.appendChild(wave);
+    }
+
+    // Particules rouges
+
+    for (let i = 0; i < 35; i++) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "chakra-particle";
+
+        particle.style.left =
+            Math.random() * 95 + "%";
+
+        particle.style.top =
+            30 + Math.random() * 65 + "%";
+
+        particle.style.animationDuration =
+            2 + Math.random() * 3 + "s";
+
+        particle.style.animationDelay =
+            -Math.random() * 5 + "s";
+
+        particle.style.setProperty(
+            "--drift",
+            Math.random() * 100 - 50 + "px"
+        );
+
+        const size = 2 + Math.random() * 5;
+
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
+
+        container.appendChild(particle);
+    }
+
+    // Plumes de corbeaux
+
+    for (let i = 0; i < 12; i++) {
+
+        const feather = document.createElement("div");
+
+        feather.className = "crow-feather";
+
+        feather.style.left =
+            Math.random() * 95 + "%";
+
+        feather.style.top =
+            Math.random() * 35 + "%";
+
+        feather.style.animationDuration =
+            4 + Math.random() * 4 + "s";
+
+        feather.style.animationDelay =
+            -Math.random() * 8 + "s";
+
+        container.appendChild(feather);
+    }
+}
+
+// Lancement automatique
+
+initGenjutsu();
+
+// ==========================================
+// CONSULTATION DE MON ÉQUIPE
+// ==========================================
+
+function initTeamButton() {
+
+    const inventoryButton =
+        document.getElementById("inventoryButton");
+
+    if (!inventoryButton) return;
+
+    if (document.getElementById("teamButton")) return;
+
+    // Conteneur des deux boutons
+
+    const container = document.createElement("div");
+
+    container.className = "team-actions";
+
+    inventoryButton.before(container);
+
+    // Création du bouton Mon équipe
+
+    const teamButton = document.createElement("button");
+
+    teamButton.id = "teamButton";
+    teamButton.type = "button";
+    teamButton.className = "btn-secondary";
+
+    teamButton.innerHTML = "👥 Mon équipe";
+
+    teamButton.onclick = openMyTeam;
+
+    // Placer les deux boutons côte à côte
+
+    container.append(
+        inventoryButton,
+        teamButton
+    );
+
+    // Création de la fenêtre
+
+    const dialog = document.createElement("dialog");
+
+    dialog.id = "teamDialog";
+
+    dialog.setAttribute(
+        "aria-labelledby",
+        "teamTitle"
+    );
+
+    dialog.innerHTML = `
+
+        <div class="team-modal-content">
+
+            <h2 id="teamTitle">
+                Mon équipe
+            </h2>
+
+            <div id="teamPlayerName"></div>
+
+            <div id="teamStats"></div>
+
+            <div class="separator"></div>
+
+            <div id="myTeamList"></div>
+
+            <button class="btn-primary"
+                    onclick="closeMyTeam()">
+
+                Retour à l'enchère
+
+            </button>
+
+        </div>
+
+    `;
+
+    document.body.appendChild(dialog);
+
+    // Fermer en cliquant à l'extérieur
+
+    dialog.addEventListener("click", event => {
+
+        if (event.target === dialog) {
+
+            closeMyTeam();
+        }
+    });
+
+    // Effacer les informations à la fermeture
+
+    dialog.addEventListener("close", () => {
+
+        if (dialog.open) return;
+
+        document.getElementById("myTeamList")
+            .replaceChildren();
+
+        document.getElementById("teamPlayerName")
+            .textContent = "";
+
+        document.getElementById("teamStats")
+            .textContent = "";
+    });
+
+    // Fermer automatiquement en quittant l'enchère
+
+    const auction = document.getElementById("auction");
+
+    const observer = new MutationObserver(() => {
+
+        if (!auction.classList.contains("active")) {
+
+            closeMyTeam();
+        }
+    });
+
+    observer.observe(auction, {
+
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+}
+
+
+// ==========================================
+// OUVRIR MON ÉQUIPE
+// ==========================================
+
+function openMyTeam() {
+
+    if (!activeScreen("auction")) return;
+
+    const player = getPlayer();
+
+    const dialog =
+        document.getElementById("teamDialog");
+
+    if (dialog.open) return;
+
+    const list =
+        document.getElementById("myTeamList");
+
+    list.replaceChildren();
+
+    // Nom du joueur
+
+    document.getElementById("teamPlayerName")
+        .textContent = player.name;
+
+    // Statistiques du joueur
+
+    document.getElementById("teamStats")
+        .textContent =
+        player.budget + " M • " +
+        player.team.length + " / " +
+        TEAM_SIZE + " ninjas";
+
+    // Si aucun personnage n'a été acheté
+
+    if (player.team.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-team";
+
+        empty.innerHTML = `
+
+            <div class="empty-team-icon">
+                忍
+            </div>
+
+            <p>
+                Tu n'as encore recruté aucun ninja.
+            </p>
+
+        `;
+
+        list.appendChild(empty);
+    }
+
+    // Affichage de chaque personnage
+
+    player.team.forEach(character => {
+
+        const card = document.createElement("div");
+
+        card.className = "my-team-card";
+
+        // Image du personnage
+
+        const image = createCharacterImage(character);
+
+        // Informations du personnage
+
+        const info = document.createElement("div");
+
+        info.className = "my-team-info";
+
+        // Nom
+
+        const name = document.createElement("div");
+
+        name.className = "my-team-name";
+
+        name.textContent = character.name;
+
+        // Prix d'achat
+
+        const price = document.createElement("div");
+
+        price.className = "my-team-price";
+
+        if (character.price > 0) {
+
+            price.textContent =
+                "Prix payé : " +
+                character.price +
+                " M";
+
+        } else {
+
+            price.textContent = "Obtenu gratuitement";
+        }
+
+        info.append(name, price);
+
+        card.append(image, info);
+
+        list.appendChild(card);
+    });
+
+    // Ouvrir la fenêtre
+
+    dialog.showModal();
+
+    list.scrollTop = 0;
+}
+
+
+// ==========================================
+// FERMER MON ÉQUIPE
+// ==========================================
+
+function closeMyTeam() {
+
+    const dialog =
+        document.getElementById("teamDialog");
+
+    if (dialog && dialog.open) {
+
+        dialog.close();
+    }
+}
+
+
+// ==========================================
+// INITIALISATION
+// ==========================================
+
+initTeamButton();

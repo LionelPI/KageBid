@@ -2494,3 +2494,1136 @@ button.selection-card:active {
     color:var(--white); background:#10162eed; padding:3px; border-radius:6px;
 }
 .screen .btn-primary {-webkit-text-stroke:.45px #261211; text-shadow:1px 2px #241516}
+
+
+/* ======================================== */
+/* TRANSITION ITACHI GENJUTSU               */
+/* ======================================== */
+
+#transition {
+    height: 100dvh;
+    min-height: 100dvh;
+
+    padding: 22px 4% 18px;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(10px, 2.5dvh, 24px);
+
+    background:
+            radial-gradient(
+                    ellipse at center,
+                    rgba(160, 0, 20, 0.35),
+                    rgba(15, 0, 12, 0.85)
+            ),
+            url("../images/village.png")
+            center / cover no-repeat;
+}
+
+/* ======================================== */
+/* BANDEAU DU JOUEUR ACTIF                 */
+/* ======================================== */
+
+#transition .turn-header {
+    position: relative;
+
+    width: 100%;
+    flex-shrink: 0;
+
+    padding: 18px 10px 12px;
+
+    background: linear-gradient(
+            135deg,
+            #10162e,
+            #303c68,
+            #10162e
+    );
+
+    border: 3px solid #efb743;
+    border-radius: 14px;
+
+    box-shadow:
+            0 6px 0 #100914,
+            0 0 20px #ff990044;
+
+    text-align: center;
+}
+
+/* NUMÉRO DE LA MANCHE */
+
+#transition #roundNumber {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    padding: 3px 20px;
+
+    background: linear-gradient(
+            120deg,
+            #dca755,
+            #fff1cc,
+            #dca755
+    );
+
+    color: #241719;
+
+    border: 2px solid #57331c;
+    border-radius: 6px;
+
+    font-family: "Bangers", Impact, sans-serif;
+    font-size: clamp(15px, 2.5dvh, 21px);
+
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* TEXTE À TOI DE JOUER */
+
+#transition .turn-label {
+    color: white;
+
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(17px, 3dvh, 25px);
+
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    text-shadow: 2px 2px 3px black;
+}
+
+/* PRÉNOM DU JOUEUR */
+
+#transition #transitionTitle {
+    margin-top: 4px;
+
+    width: 100%;
+
+    font-family: "Bangers", Impact, sans-serif;
+
+    font-size: clamp(
+            42px,
+            min(17vw, 10dvh),
+            85px
+    );
+
+    color: #ffda58;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    line-height: 1.1;
+
+    overflow-wrap: anywhere;
+
+    text-shadow:
+            0 3px 0 #b95300,
+            0 6px 0 #120d19,
+            0 0 15px #ff990066;
+
+    animation: playerArrival 0.5s ease-out;
+}
+
+/* ======================================== */
+/* DÉTOURNE LE REGARD                      */
+/* ======================================== */
+
+#transition #transitionMessage {
+    position: relative;
+    z-index: 5;
+
+    flex-shrink: 0;
+
+    padding: 8px 16px;
+
+    font-family: "Bangers", Impact, sans-serif;
+
+    font-size: clamp(
+            17px,
+            5vw,
+            25px
+    );
+
+    color: #241719;
+
+    background: linear-gradient(
+            110deg,
+            #dfb37b,
+            #fff0cc,
+            #e8be83
+    );
+
+    border-radius: 5px;
+
+    transform: rotate(-2deg);
+
+    box-shadow: 0 5px 0 #53331b99;
+}
+
+/* ======================================== */
+/* IMAGE ITACHI                            */
+/* ======================================== */
+
+#transition .itachi-container {
+    position: relative;
+
+    width: 100%;
+
+    flex: 1 1 0;
+    min-height: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    isolation: isolate;
+}
+
+#transition .itachi-image {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+            drop-shadow(0 0 8px #ff001599)
+            drop-shadow(0 0 18px #99000088);
+
+    animation: itachiArrival 0.6s ease-out;
+}
+
+/* AURA ROUGE DERRIÈRE ITACHI */
+
+#transition .itachi-aura {
+    position: absolute;
+
+    width: 85%;
+    height: 85%;
+
+    z-index: 1;
+
+    background: radial-gradient(
+            ellipse,
+            rgba(255, 0, 20, 0.55),
+            rgba(180, 0, 30, 0.25),
+            transparent 70%
+    );
+
+    border-radius: 50%;
+
+    filter: blur(15px);
+
+    pointer-events: none;
+
+    animation: genjutsuPulse 2s ease-in-out infinite;
+}
+
+/* ======================================== */
+/* BOUTON CONTINUER                        */
+/* ======================================== */
+
+#transition #continueButton {
+    width: 100%;
+
+    flex-shrink: 0;
+
+    min-height: 50px;
+
+    font-size: clamp(
+            21px,
+            3.8dvh,
+            30px
+    );
+
+    z-index: 5;
+}
+
+/* MASQUER LES FEUILLES VERTES */
+
+.app:has(#transition.active) #leaves {
+    display: none;
+}
+
+/* ======================================== */
+/* ANIMATIONS                              */
+/* ======================================== */
+
+@keyframes genjutsuPulse {
+
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes playerArrival {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    70% {
+        transform: scale(1.07);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes itachiArrival {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ======================================== */
+/* PETITS ÉCRANS                           */
+/* ======================================== */
+
+@media (max-height: 650px) {
+
+    #transition {
+        padding: 16px 4% 12px;
+        gap: 10px;
+    }
+
+    #transition .turn-header {
+        padding: 13px 8px 8px;
+    }
+
+    #transition #transitionTitle {
+        font-size: 45px;
+    }
+
+    #transition .turn-label {
+        font-size: 16px;
+    }
+
+    #transition #transitionMessage {
+        font-size: 17px;
+        padding: 5px 12px;
+    }
+
+    #transition #continueButton {
+        min-height: 44px;
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #transition .itachi-aura,
+    #transition .itachi-image,
+    #transition #transitionTitle {
+        animation: none;
+    }
+}
+
+/* ======================================== */
+/* ANIMATION ITACHI GENJUTSU                */
+/* ======================================== */
+
+#transition .itachi-image {
+    animation:
+            itachiArrival 0.6s ease-out,
+            itachiFloat 4s ease-in-out infinite,
+            itachiEnergy 3s ease-in-out infinite;
+
+    transform-origin: center;
+}
+
+@keyframes itachiFloat {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-12px) scale(1.035);
+    }
+}
+
+@keyframes itachiEnergy {
+
+    0%, 100% {
+        filter:
+                drop-shadow(0 0 8px #ff0015)
+                brightness(1);
+    }
+
+    50% {
+        filter:
+                drop-shadow(0 0 22px #ff0015)
+                drop-shadow(0 0 35px #a00000)
+                brightness(1.15);
+    }
+}
+
+/* ONDE DE GENJUTSU */
+
+.genjutsu-wave {
+    position: absolute;
+
+    width: 65%;
+    aspect-ratio: 1;
+
+    border: 3px solid #ff163d;
+    border-radius: 50%;
+
+    box-shadow:
+            0 0 20px #ff0000,
+            inset 0 0 25px #ff0000;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    animation: genjutsuWave 3s ease-out infinite;
+}
+
+@keyframes genjutsuWave {
+
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* PARTICULES DE CHAKRA */
+
+.chakra-particle {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    background: #ff2342;
+
+    border-radius: 50%;
+
+    box-shadow:
+            0 0 6px red,
+            0 0 12px red;
+
+    pointer-events: none;
+
+    z-index: 3;
+
+    animation: chakraParticle linear infinite;
+}
+
+@keyframes chakraParticle {
+
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform:
+                translate(var(--drift), -180px)
+                scale(0.3);
+
+        opacity: 0;
+    }
+}
+
+/* PLUMES DE CORBEAUX */
+
+.crow-feather {
+    position: absolute;
+
+    width: 10px;
+    height: 32px;
+
+    background: linear-gradient(
+            90deg,
+            #080810,
+            #372036,
+            #050508
+    );
+
+    border-radius: 100% 0 100% 0;
+
+    box-shadow: 0 0 5px #ff000066;
+
+    pointer-events: none;
+
+    z-index: 4;
+
+    animation: featherFall linear infinite;
+}
+
+@keyframes featherFall {
+
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(35px, 120px) rotate(180deg);
+    }
+
+    80% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translate(-25px, 280px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #transition .itachi-image,
+    .genjutsu-wave,
+    .chakra-particle,
+    .crow-feather {
+        animation: none;
+    }
+
+    .genjutsu-wave,
+    .chakra-particle,
+    .crow-feather {
+        display: none;
+    }
+}
+
+/* ======================================== */
+/* ITACHI - GENJUTSU PLUS SUBTIL            */
+/* ======================================== */
+
+/* Image avec une lueur légère */
+
+#transition .itachi-image {
+    animation:
+            itachiArrival 0.6s ease-out,
+            itachiFloat 5s ease-in-out infinite,
+            softChakra 6s ease-in-out infinite;
+}
+
+@keyframes softChakra {
+
+    0%, 100% {
+        filter:
+                drop-shadow(0 0 4px #a0000044)
+                brightness(0.97);
+    }
+
+    50% {
+        filter:
+                drop-shadow(0 0 9px #cc001166)
+                brightness(1.02);
+    }
+}
+
+/* Aura plus sombre */
+
+#transition .itachi-aura {
+    background: radial-gradient(
+            ellipse,
+            rgba(120, 0, 15, 0.18),
+            rgba(70, 0, 15, 0.10),
+            transparent 70%
+    );
+
+    filter: blur(20px);
+
+    animation: subtleAura 6s ease-in-out infinite;
+}
+
+@keyframes subtleAura {
+
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 0.55;
+        transform: scale(1.03);
+    }
+}
+
+/* Ondes de genjutsu discrètes */
+
+.genjutsu-wave {
+    border: 1px solid rgba(180, 0, 30, 0.35);
+
+    box-shadow:
+            0 0 8px rgba(150, 0, 20, 0.2),
+            inset 0 0 8px rgba(150, 0, 20, 0.15);
+
+    animation-name: subtleWave;
+    animation-duration: 5s;
+}
+
+@keyframes subtleWave {
+
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Particules moins lumineuses */
+
+.chakra-particle {
+    background: #b51b32;
+
+    box-shadow:
+            0 0 4px rgba(200, 0, 30, 0.45);
+
+    filter: opacity(55%);
+}
+
+/* Flottement plus naturel */
+
+@keyframes itachiFloat {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-7px) scale(1.015);
+    }
+}
+
+/* Accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+    #transition .itachi-image,
+    #transition .itachi-aura,
+    .genjutsu-wave {
+        animation: none;
+    }
+}
+
+/* ======================================== */
+/* BOUTONS TECHNIQUES ET ÉQUIPE             */
+/* ======================================== */
+
+#auction .team-actions {
+    display: flex;
+
+    width: 100%;
+
+    gap: 7px;
+
+    margin-bottom: 3px;
+}
+
+#auction .team-actions > button {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 44px;
+
+    margin: 0;
+    padding: 5px;
+
+    font-family: "Bangers", Impact, sans-serif;
+
+    font-size: clamp(15px, 4.2vw, 20px);
+
+    letter-spacing: 0.3px;
+
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+}
+
+#auction .team-actions #inventoryButton {
+    flex: 1.2;
+}
+
+#auction .team-actions #inventoryCount {
+    font-size: 15px;
+
+    padding: 2px 5px;
+}
+
+/* BOUTON MON ÉQUIPE */
+
+#auction #teamButton {
+    background: linear-gradient(
+            135deg,
+            #ffda83,
+            #ffb000,
+            #ff7800
+    );
+
+    color: #241719;
+
+    border: 2px solid #58371d;
+
+    box-shadow:
+            0 4px 0 #58371d,
+            inset 0 2px 4px #ffffff55;
+
+    transition: 0.2s;
+}
+
+#auction #teamButton:active {
+    transform: scale(0.95);
+
+    box-shadow: 0 1px 0 #58371d;
+}
+
+
+/* ======================================== */
+/* FENÊTRE MON ÉQUIPE                      */
+/* ======================================== */
+
+#teamDialog {
+    position: fixed;
+
+    margin: auto;
+
+    width: min(92vw, 440px);
+
+    max-height: 90dvh;
+
+    padding: 0;
+
+    border: 3px solid #efb743;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+            145deg,
+            #293966,
+            #151d3c,
+            #0d1228
+    );
+
+    color: white;
+
+    box-shadow:
+            0 0 25px #efb74355,
+            0 15px 40px #0009;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+#teamDialog[open] {
+    animation: teamOpening 0.3s ease-out;
+}
+
+/* FOND FLOUTÉ */
+
+#teamDialog::backdrop {
+    background: rgba(5, 10, 25, 0.78);
+
+    backdrop-filter: blur(6px);
+}
+
+
+/* ======================================== */
+/* CONTENU DE LA FENÊTRE                   */
+/* ======================================== */
+
+.team-modal-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 18px;
+
+    max-height: 87dvh;
+}
+
+#teamTitle {
+    font-family: "Bangers", Impact, sans-serif;
+
+    font-size: clamp(27px, 5dvh, 38px);
+
+    color: #ffcf62;
+
+    text-shadow: 3px 3px #000;
+
+    letter-spacing: 2px;
+}
+
+#teamPlayerName {
+    font-family: "Bangers", Impact, sans-serif;
+
+    font-size: clamp(23px, 4dvh, 32px);
+
+    color: white;
+
+    letter-spacing: 1px;
+
+    overflow-wrap: anywhere;
+}
+
+#teamStats {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+    color: #ffe3a0;
+}
+
+#teamDialog .separator {
+    background: linear-gradient(
+            90deg,
+            transparent,
+            #efb743,
+            transparent
+    );
+
+    height: 2px;
+
+    flex-shrink: 0;
+}
+
+
+/* ======================================== */
+/* LISTE DES PERSONNAGES                   */
+/* ======================================== */
+
+#myTeamList {
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 0;
+
+    gap: 8px;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+}
+
+.my-team-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+
+    padding: 6px;
+
+    background: linear-gradient(
+            110deg,
+            #dfb37b,
+            #fff0cc,
+            #f7e4b9,
+            #dfae72
+    );
+
+    border: 2px solid #9b682e;
+
+    border-radius: 12px;
+
+    color: #241719;
+
+    text-align: left;
+
+    box-shadow: 0 3px 5px #0004;
+
+    animation: teamCardEntry 0.3s ease-out;
+}
+
+/* IMAGE DU NINJA */
+
+.my-team-card img,
+.my-team-card .character-fallback {
+    width: clamp(48px, 10dvh, 85px);
+
+    height: clamp(48px, 10dvh, 85px);
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    border: 2px solid #d59a39;
+
+    background: #172449;
+
+    font-size: 26px;
+}
+
+/* INFORMATIONS DU NINJA */
+
+.my-team-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.my-team-name {
+    font-family: "Bangers", Impact, sans-serif;
+
+    font-size: clamp(17px, 4.8vw, 23px);
+
+    letter-spacing: 0.5px;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.05;
+}
+
+.my-team-price {
+    font-family: "Barlow Condensed", sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: #74451b;
+}
+
+
+/* ======================================== */
+/* ÉQUIPE VIDE                             */
+/* ======================================== */
+
+.empty-team {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 25px 10px;
+}
+
+.empty-team-icon {
+    font-size: 55px;
+
+    color: #efb743;
+
+    font-weight: bold;
+}
+
+.empty-team p {
+    font-size: 19px;
+
+    color: #fff0cc;
+}
+
+
+/* ======================================== */
+/* BOUTON RETOUR                           */
+/* ======================================== */
+
+#teamDialog .btn-primary {
+    width: 100%;
+
+    flex-shrink: 0;
+
+    min-height: 48px;
+
+    padding: 8px;
+
+    font-size: 22px;
+}
+
+
+/* ======================================== */
+/* ANIMATIONS                              */
+/* ======================================== */
+
+@keyframes teamOpening {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes teamCardEntry {
+
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ======================================== */
+/* PETITS ÉCRANS                           */
+/* ======================================== */
+
+@media (max-height: 650px) {
+
+    .team-modal-content {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .my-team-card {
+        padding: 4px;
+    }
+
+    .my-team-card img,
+    .my-team-card .character-fallback {
+        width: 50px;
+        height: 50px;
+    }
+
+    #teamTitle {
+        font-size: 25px;
+    }
+
+    #teamPlayerName {
+        font-size: 22px;
+    }
+
+    #teamStats {
+        font-size: 16px;
+    }
+}
+
+/* ======================================== */
+/* ACQUISITION - IMAGE PLEIN CADRE          */
+/* ======================================== */
+
+#reveal #revealedCard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 0;
+
+    container-type: size;
+}
+
+/* Carte parfaitement carrée */
+
+#reveal #revealedCard .card {
+    width: min(100cqw, 100cqh);
+    height: min(100cqw, 100cqh);
+
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+
+    border: 4px ridge #efb743;
+    border-radius: 16px;
+
+    background: transparent;
+
+    box-shadow:
+            0 8px 20px #0008,
+            0 0 15px #efb74366;
+}
+
+/* Image qui remplit entièrement la carte */
+
+#reveal #revealedCard .card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    flex: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+/* Suppression du nom du personnage */
+
+#reveal #revealedCard .card-name {
+    display: none;
+}
