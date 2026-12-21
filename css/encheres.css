@@ -1,0 +1,141 @@
+/* KageBid – enchères au crépuscule. Charger après style.css. */
+.app #auction {
+    --gold:#ffd47d;
+    --ink:#080f24;
+    --title:Bangers,Impact,"Barlow Condensed",sans-serif;
+    box-sizing:border-box; isolation:isolate; container-type:inline-size;
+    height:100dvh;min-height:0;overflow-y:auto;
+    background:linear-gradient(#03092050,transparent 36%,#06081a22 60%,#030819d9),
+    url("../images/lanternes.webp") center/cover no-repeat;
+    padding:max(7px,env(safe-area-inset-top)) 4% max(9px,env(safe-area-inset-bottom));
+    gap:clamp(5px,1dvh,11px);
+}
+.app #auction .banner {
+    width:100%;border:0;box-shadow:none;background:none;transform:none;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:0;margin:0;position:relative;
+}
+.app #auction .banner .headband {
+    all:unset;display:flex;align-items:center;gap:9px;color:var(--gold);
+    font:700 clamp(11px,1.8dvh,15px)/1.1 "Barlow Condensed",sans-serif;
+    text-shadow:0 2px 3px #000;letter-spacing:.16em;font-size:0;
+}
+.app #auction .headband:before {
+    content:"◆   À TOI DE JOUER   ◆";white-space:pre;
+    font-size:clamp(11px,1.85dvh,16px);letter-spacing:.18em;
+}
+.app #auction #activePlayer {
+    font:400 clamp(24px,min(10.6cqw,5.3dvh),50px)/1.1 var(--title);
+    padding:0 5px 3px;margin:0;letter-spacing:.035em;
+    color:#ffda71;background:linear-gradient(#fff4b1,#ffbf36 62%,#ff8a0a);
+    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:none;filter:drop-shadow(0 2px #842804) drop-shadow(1px 2px #090816);
+    overflow-wrap:anywhere;
+}
+.app #auction #scoreboard{gap:5px}
+.app #auction #scoreboard .score {
+    background:linear-gradient(125deg,#202e50f7,#090e24fa);
+    color:#fff4df;border:1px solid #ceb07a99;border-radius:10px;
+    box-shadow:0 3px 8px #04061580,inset 0 1px #ffffff20;
+    padding:clamp(3px,.62dvh,7px) 4px;line-height:1.08;min-width:0;
+}
+.app #auction #scoreboard .score.current{
+    border-color:#ffce68;box-shadow:0 0 10px #ffa30080,inset 0 -2px #ffb339;
+    background:linear-gradient(120deg,#61301f,#201628 90%);
+}
+.app #auction #scoreboard .score.out{opacity:.77}
+.app #auction #scoreboard .score.done{border-color:#6ddcaa}
+.app #auction #scoreboard strong{color:#fff1d3}
+.app #auction #scoreboard .current strong{color:#ffcc67}
+.app #auction #scoreboard b{color:white;white-space:nowrap}
+.app #auction #scoreboard small{color:#e3e8ff;font-weight:500}
+.app #auction #scoreboard.trio :is(b,strong){display:block;font-size:clamp(13px,4.4cqw,18px)}
+.app #auction #activeEffects:not(:empty){background:#100f26ec;color:#ffe4a1;padding:3px 8px;border-radius:7px}
+.app #auction #cardContainer{min-height:100px;flex:1 0 100px;justify-content:center;position:relative}
+.app #auction #cardContainer button.card.portrait-enchere {
+    width:min(98cqw,96cqh);height:min(98cqw,96cqh);
+    border-radius:15px;box-shadow:0 10px 25px #020414ad,0 0 0 2px #6a3614,0 0 19px #ffbb3c75;
+}
+.app #auction #cardContainer button.portrait-enchere>:is(img,.kf-back,.character-fallback){
+    border:2px solid #ffd677;box-shadow:0 0 0 1px #fff1bc;
+}
+.app #auction #cardContainer button.portrait-enchere:after {
+    bottom:3%;right:3%;background:#0c1027ee;border:1px solid #ffda7a;
+    color:#ffefc9;font-size:clamp(12px,4.5cqw,18px);padding:.32em .68em;
+}
+.app #auction #cardContainer .mystery {
+    border:2px solid var(--gold);border-radius:16px;
+    background:repeating-radial-gradient(circle at center,#ffda7a18 0 1px,transparent 2px 15px),
+    radial-gradient(circle,#5b2440,#151a39 60%,#070c1c);color:#ffdb83;
+    box-shadow:inset 0 0 0 6px #0d1325,inset 0 0 0 7px #e7a94b,0 4px 22px #0009;
+}
+.app #auction .team-actions{gap:6px;margin:0}
+.app #auction .team-actions :is(#inventoryButton,#marketButton,#teamButton){
+    height:clamp(44px,7.1dvh,62px);padding:3px 0;gap:3px;
+    border:1px solid #ffd679;border-radius:9px;
+    background:linear-gradient(135deg,#243c69,#101831);color:#fff0cc;
+    box-shadow:inset 0 1px #fff3,0 3px #110c19,0 5px 10px #0007;
+    font-size:clamp(12px,4.15cqw,19px);
+}
+.app #auction .team-actions #marketButton:not(:disabled){background:linear-gradient(135deg,#542749,#1a112e)}
+.app #auction .team-actions #teamButton{background:linear-gradient(115deg,#ffe492,#ff9819);color:#281223}
+.app #auction .team-actions #inventoryCount{right:5%;top:7%;height:17px;min-width:17px;font-size:12px;line-height:17px}
+.app #auction .auction-panel{
+    margin:0;width:100%;border:1px solid #f1bc5b;border-radius:14px;
+    background:radial-gradient(ellipse at top,#233152f7,#090e21 82%);
+    color:#fff3d8;box-shadow:inset 0 0 0 3px #090c1b,inset 0 0 0 4px #b589454a,0 5px 14px #0009;
+    padding:clamp(8px,1.3dvh,15px) 3.5%;row-gap:clamp(4px,.72dvh,8px);
+}
+.app #auction .auction-panel:before,.app #auction .auction-panel:after{display:none}
+.app #auction #offerText{font:400 clamp(18px,3dvh,27px)/1.1 var(--title);color:#ffdc91;letter-spacing:.06em;margin:0}
+.app #auction #priceControl{gap:6px;grid-template-columns:44px minmax(0,1fr) 16px 44px}
+.app #auction #priceControl button{
+    border:1px solid #dcb475;background:linear-gradient(#354975,#16213e);
+    border-radius:9px;color:#ffdf95;font:800 25px/1 sans-serif;box-shadow:inset 0 1px #fff3;
+}
+.app #auction #priceControl span{color:var(--gold)}
+.app #auction #bidAmount{
+    background:linear-gradient(100deg,#ecc383,#fff3d2 26% 74%,#efc782);
+    border:2px solid #ffcf7b;border-radius:8px;color:#211522;font-size:27px;font-weight:800;
+}
+.app #auction #budgetInfo{color:#efe4cf;margin:0}
+.app #auction #modifiedPrice{color:#89f5c2}
+.app #auction #bidError{color:#ffa6a1}
+.app #auction :is(#bidButton,#passButton){
+    box-sizing:border-box;width:100%;min-height:44px;margin:0;transform:none;position:relative;
+    font:400 clamp(18px,min(6.4cqw,3.6dvh),31px)/1.06 var(--title);
+    padding:5px 6%;letter-spacing:.025em;cursor:pointer;touch-action:manipulation;
+    transition:transform .15s ease;overflow:hidden
+}
+.app #auction #bidButton{
+    background:linear-gradient(108deg,#ffbe18,#ff7002 62%,#f44900);
+    color:#fff4d3;border:2px solid #ffdf7c;box-shadow:inset 0 3px 5px #fff7,inset 0 -4px #c24e05;
+    clip-path:polygon(0 50%,5% 0,95% 0,100% 50%,95% 100%,5% 100%);
+    text-shadow:1px 2px #39131b,-1px -1px #4f1e15;
+}
+.app #auction #passButton{border:1px solid #eca45f;background:#381c32;color:#ffe5ca;border-radius:8px}
+.app #auction :is(#bidButton,#passButton):active{transform:scale(.96)}
+.app #auction :is(button,input):focus-visible{outline:2px solid white;outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){
+    .app #auction.active #activePlayer{animation:kaTitle .34s ease-out}
+    .app #auction #cardContainer .card{animation:kaDeal .38s cubic-bezier(.2,.76,.33,1)}
+    .app #auction #bidButton:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#fff9 50%,transparent 60%);animation:kaLight 4.6s infinite}
+    .app #auction .team-actions button{animation:kaRise .34s ease-out backwards}
+    .app #auction .team-actions #marketButton{animation-delay:.06s}
+    .app #auction .team-actions #teamButton{animation-delay:.12s}
+    .app #auction #cardContainer:before{content:"";position:absolute;inset:0;pointer-events:none;
+        background:radial-gradient(circle at 3% 75%,#ffd77b 1px,transparent 3px),radial-gradient(circle at 94% 25%,#ffe9b1 1px,transparent 3px),radial-gradient(circle at 12% 18%,#fff1cc 1px,transparent 2px);
+        animation:kaSparks 4s ease-in-out infinite alternate}
+}
+@keyframes kaSparks{from{transform:translateY(6%);opacity:.25}to{transform:translateY(-7%);opacity:.96}}
+@keyframes kaTitle{from{transform:translateY(-10px) scale(.95);opacity:.25}}
+@keyframes kaDeal{from{transform:translateY(12px) scale(.93) rotate(-2deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes kaRise{from{transform:translateY(6px);opacity:.5}}
+@keyframes kaLight{0%,68%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@media(max-height:650px){
+    .app #auction{gap:5px;padding-block:5px}
+    .app #auction .auction-panel{padding-block:7px;row-gap:3px}
+    .app #auction #scoreboard .score{padding-block:2px}
+    .app #auction #activePlayer{font-size:25px}
+    .app #auction .team-actions .ui-icon{height:16px}
+}

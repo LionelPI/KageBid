@@ -1,0 +1,137 @@
+/* KageBid – Sanctuaire. À charger après style.css. */
+body #mkDialog[open] {
+    width:min(100%,560px);height:100dvh;max-height:none;margin:auto;
+    padding:max(2.3dvh,env(safe-area-inset-top)) 0 max(3dvh,env(safe-area-inset-bottom));
+    gap:1.6dvh;overflow:hidden;isolation:isolate;
+    background:linear-gradient(#030a20a6,transparent 32%,#09112925 62%,#05091caa),
+    url("../images/sanctuaire.webp") center/100% 100% no-repeat,#070d20;
+    --display:Bangers,Impact,"Barlow Condensed",sans-serif;
+}
+body #mkDialog::backdrop{background:#040819;backdrop-filter:none}
+body #mkDialog .mk-head{
+    width:96%;padding:0;border:0;box-shadow:none;transform:none;
+    background:none;text-align:center;color:#fff0cd;
+    font:800 clamp(14px,2.5dvh,24px)/1.15 "Barlow Condensed",sans-serif;
+    letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 4px #060516;
+}
+body #mkDialog .mk-head:before,body #mkDialog .mk-head:after{
+    content:"";position:absolute;top:1.35dvh;width:16%;height:2px;left:5%;
+    background:linear-gradient(90deg,transparent,#ffbf4a);box-shadow:0 1px 5px #ffba3050;
+}
+body #mkDialog .mk-head{position:relative}
+body #mkDialog .mk-head:after{left:auto;right:5%;transform:scaleX(-1)}
+body #mkDialog .mk-head small{
+    display:block;margin:3px auto 0;width:94%;padding:0 .13em .05em;
+    font:400 clamp(28px,min(12vw,7dvh),62px)/1.02 var(--display);
+    letter-spacing:.045em;overflow-wrap:anywhere;color:#ffcf66;
+    background:linear-gradient(#fff6b8,#ffca49 47%,#ff8206);
+    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:none;filter:drop-shadow(0 2px #903306) drop-shadow(1px 3px #0a061b);
+    transform:rotate(-2deg);
+}
+/* Sceau doré identique pour toutes les raretés avant le clic. */
+#mkDialog .mk-box{width:min(93cqw,106cqh,500px);height:min(97cqh,123cqw,570px)}
+#mkDialog .mk-halo{
+    opacity:.92;filter:none;
+    background:radial-gradient(closest-side,#ffd99045,transparent 82%);
+}
+#mkDialog .mk-halo svg{stroke-width:.68;filter:drop-shadow(0 0 3px #ff990980)}
+#mkDialog .mk-halo:before,#mkDialog .mk-halo:after{
+    content:"";position:absolute;inset:18%;border-radius:50%;pointer-events:none;
+    background:repeating-conic-gradient(var(--a) 0deg 1deg,transparent 1deg 6deg);
+    mask-image:radial-gradient(closest-side,transparent 86%,black 87% 98%,transparent 99%);
+}
+#mkDialog .mk-halo:after{
+    inset:24%;opacity:.6;transform:rotate(45deg);border-radius:0;
+    background:none;mask-image:none;border:1px solid var(--a);box-shadow:0 0 10px #ffbc4d44;
+}
+#mkDialog .mk-roll{
+    border:1px solid #ffcd77;
+    background:linear-gradient(#03091fd9,#6681ba55 28%,transparent 53%,#02051aee),
+    repeating-radial-gradient(ellipse at 50% 100%,transparent 0 3px,#ecc17569 3px 4px,transparent 4px 6px) 0 0/25px 17px,#192950;
+    box-shadow:0 5px 16px #0009,0 0 12px #ffae364d,inset 0 2px #fff1b582;
+}
+#mkDialog .mk-roll:before,#mkDialog .mk-roll:after{box-shadow:0 3px 6px #100614af,inset 0 0 2px #fff1a9}
+#mkDialog .mk-tie{filter:drop-shadow(0 3px 3px #10041adb)}
+#mkDialog .mk-tie path:last-child{filter:drop-shadow(0 0 4px #ffc448)}
+#mkDialog .mk-go .mk-halo{opacity:.62;background:radial-gradient(closest-side,var(--a),transparent)}
+#mkDialog .mk-go .mk-roll{box-shadow:0 2px 6px #200e18a8,0 0 16px var(--a)}
+#mkDialog .mk-mote{background:var(--a);border-radius:60% 0;pointer-events:none}
+#mkDialog .mk-sheet{
+    inset:5% 6%;border:2px solid #a66422;
+    background:repeating-linear-gradient(4deg,#96592308 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,#ba652431,transparent 12% 88%,#ba652431),
+    radial-gradient(ellipse,#fff9e7 15%,#ffe8b8 68%,#e5a859);
+    box-shadow:inset 0 0 19px #75380c69,0 5px 14px #09041199;
+}
+#mkDialog .mk-sheet:before{border:2px solid var(--inkcolor,#aa7024);opacity:.68}
+#mkDialog .mk-ink{
+    inset:10% 7%;gap:1.5cqh;justify-content:safe center;
+    overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+    font-family:"Barlow Condensed",sans-serif;
+}
+#mkDialog .mk-ink b{
+    flex:none;color:#fff8db;background:var(--inkcolor);padding:.23em 1.15em;
+    font:400 min(6.2cqw,5.5cqh)/1.06 var(--display);letter-spacing:.07em;
+    clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);
+}
+#mkDialog .mk-ink svg{height:35cqh;flex:1 1 35cqh;min-height:0;max-height:39cqh}
+#mkDialog .mk-ink strong{
+    flex:none;color:#281522;letter-spacing:.02em;font:400 min(8.3cqw,7cqh)/1.02 var(--display);
+    text-shadow:0 2px #fff4cb;text-wrap:balance
+}
+#mkDialog .mk-ink span{
+    flex:none;width:100%;color:#2e1b1b;border-top:1px solid #9d5e33a6;
+    font:600 clamp(15px,min(5.3cqw,4.6cqh),23px)/1.13 "Barlow Condensed",sans-serif;
+}
+body #mkDialog .mk-msg{
+    color:#fff0ce;max-width:91%;padding:.36em 1em;background:#091125ed;
+    border:1px solid #f9cb7666;border-radius:9px;
+    font:700 clamp(15px,2.6dvh,22px)/1.15 "Barlow Condensed",sans-serif;
+    overflow-wrap:anywhere;
+}
+body #mkDialog:has(.mk-go) .mk-msg{color:#ffe595;border-color:#ffbe50a3}
+body #mkDialog button{
+    width:86%;position:relative;transform:none;overflow:hidden;border-radius:0;
+    font:400 clamp(20px,min(7vw,3.95dvh),34px)/1.08 var(--display);
+    min-height:44px;padding:.39em 6%;color:#fff6db;
+    background:linear-gradient(110deg,#ffbb13,#ff7304 62%,#ec4302);
+    border:2px solid #ffe095;box-shadow:inset 0 3px 5px #fff8,inset 0 -4px #bb4106;
+    text-shadow:0 2px #431514,1px 2px #341213,-1px -1px #431514;
+    clip-path:polygon(0 50%,6% 0,94% 0,100% 50%,94% 100%,6% 100%);
+    touch-action:manipulation;transition:transform .13s,opacity .2s;
+}
+body #mkDialog button:active{transform:scale(.97)}
+body #mkDialog button:focus-visible{outline:2px solid white;outline-offset:-5px}
+@media(prefers-reduced-motion:no-preference){
+    #mkDialog .mk-head small{animation:snName .36s ease-out}
+    #mkDialog .mk-box:not(.mk-go){animation:snFloat 4s ease-in-out infinite}
+    #mkDialog .mk-halo:before{animation:snRing 19s linear infinite reverse}
+    #mkDialog .mk-box:not(.mk-go) .mk-tie path:last-child{animation:snShine 1.6s alternate infinite ease-in-out}
+    #mkDialog .mk-go .mk-halo svg{animation:snRing 14s linear infinite}
+    #mkDialog .mk-go .mk-ink svg{animation:snStamp .36s .58s both}
+    #mkDialog .mk-go .mk-ink strong{animation:snText .24s .7s both}
+    #mkDialog .mk-go .mk-ink span{animation:snText .22s .76s both}
+    #mkDialog button:enabled:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,#fffc 50%,transparent 58%);animation:snSweep 4s infinite;pointer-events:none}
+}
+@keyframes snName{from{transform:translateY(-9px) rotate(-6deg);opacity:.35}}
+@keyframes snFloat{50%{transform:translateY(-1.3%)}}
+@keyframes snRing{to{transform:rotate(360deg)}}
+@keyframes snShine{to{filter:drop-shadow(0 0 9px #ffcd48);fill:#fffbd4}}
+@keyframes snStamp{from{opacity:0;transform:scale(1.32) rotate(-9deg)}70%{transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes snText{from{opacity:0;transform:translateY(6px)}}
+@keyframes snSweep{0%,65%{transform:translateX(-115%)}to{transform:translateX(115%)}}
+@container (max-height:305px){
+    #mkDialog .mk-box{width:min(94cqw,460px)}
+    #mkDialog .mk-ink{padding-left:25%;gap:1cqh}
+    #mkDialog .mk-ink svg{position:absolute;left:0;top:25%;width:24%;height:50%}
+    #mkDialog .mk-ink strong,#mkDialog .mk-ink b{font-size:16px}
+    #mkDialog .mk-ink span{font-size:14px}
+}
+@media(max-height:490px){
+    body #mkDialog[open]{gap:3px;padding:4px 0}
+    body #mkDialog .mk-head small{display:inline;font-size:21px;margin-left:10px}
+    body #mkDialog .mk-head:before,body #mkDialog .mk-head:after{display:none}
+    body #mkDialog .mk-msg{padding:2px 8px;font-size:14px}
+    body #mkDialog button{min-height:36px;padding:3px;font-size:19px}
+}
