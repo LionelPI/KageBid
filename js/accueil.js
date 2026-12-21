@@ -20,7 +20,8 @@
   #ka-scene{position:relative;isolation:isolate;width:100%;max-height:100%;aspect-ratio:941/1672;
     height:auto;flex:none;overflow:hidden;box-shadow:0 0 22px #060918a8;container-type:inline-size}
   #home.ka-home{container-type:size}
-  @supports(width:1cqh){#ka-scene{width:min(100%,56.28cqh)}}
+  #ka-scene{width:100%;height:100%;aspect-ratio:auto}
+  #ka-scene .ka-poster{object-fit:fill}
   #ka-scene .ka-poster,#ka-scene .ka-effects{
     width:100%;height:100%;inset:0;position:absolute;display:block;pointer-events:none;
     user-select:none;-webkit-user-drag:none
@@ -94,7 +95,7 @@
         scene.id = "ka-scene";
         scene.innerHTML = `
       <h1 class="ka-sr">Naruto — Enchères à l’aveugle</h1>
-      <svg class="ka-effects" viewBox="0 0 941 1672" aria-hidden="true" focusable="false">
+      <svg class="ka-effects" viewBox="0 0 941 1672" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <clipPath id="ka-left"><path d="M172 1044L323 1001Q335 998 340 1008L361 1080 348 1248 256 1281Q243 1286 237 1271L165 1064Q159 1048 172 1044Z"/></clipPath>
           <clipPath id="ka-right"><path d="M589 1026L600 1008Q605 998 618 1003L767 1045Q781 1049 776 1062L703 1271Q698 1285 682 1281L591 1250Z"/></clipPath>

@@ -16,7 +16,7 @@
     const skip = document.createElement('span');
     skip.textContent = 'PASSER  »';
     skip.style.cssText = 'position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));right:5%;padding:10px 15px;background:#080d20aa;border:1px solid #ffe2ae66;border-radius:22px;color:#ffeac7;font:bold 11px Arial,sans-serif;letter-spacing:2px';
-    layer.append(canvas, skip);
+    layer.append(canvas);
     app.dataset.kbIntro = '1';
     app.append(layer);
     const wasInert = home.inert;

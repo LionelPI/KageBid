@@ -21,7 +21,7 @@
 }
 .app #transition.ls-ready.active{display:block;animation:lsIn .35s ease-out}
 .app #transition.ls-ready .itachi-container,.app:has(#transition.ls-ready.active) #leaves {display:none!important}
-#transition.ls-ready .ls-art{position:absolute;left:50%;top:0;height:100%;width:52.66cqh;transform:translateX(-50%);pointer-events:none}
+#transition.ls-ready .ls-art{position:absolute;left:50%;top:0;height:100%;width:100%;width:max(100%,52.66cqh);transform:translateX(-50%);pointer-events:none}
 #transition.ls-ready .ls-art>img,#transition.ls-ready .ls-art>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
 #transition.ls-ready .ls-spin{transform-origin:450px 501px;animation:lsTurn 17s linear infinite}
 #transition.ls-ready .ls-glow{animation:lsGlow 3.2s ease-in-out infinite alternate}
@@ -74,13 +74,13 @@
 @keyframes lsFly{0%{transform:translate(0,0)}50%,100%{transform:translate(1450%,-160%)}}
 @keyframes lsWing{to{transform:scaleY(-.55)}}
 @keyframes lsFall{0%{opacity:0}10%,70%{opacity:.8}50%{transform:translate(8cqw,50cqh) rotate(320deg)}100%{opacity:0;transform:translate(-5cqw,105cqh) rotate(740deg)}}
-@media(min-aspect-ratio:10/19){#transition.ls-ready .ls-art{mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent)}}
+#transition.ls-ready .ls-art>img{object-fit:fill}
 @media(prefers-reduced-motion:reduce){#transition.ls-ready,#transition.ls-ready *,#transition.ls-ready *:before{animation:none!important;transition:none!important}}
 `;
         const art = document.createElement('div');
         art.className = 'ls-art';
         art.setAttribute('aria-hidden','true');
-        art.innerHTML = `<svg viewBox="0 0 910 1728">
+        art.innerHTML = `<svg viewBox="0 0 910 1728" preserveAspectRatio="none">
       <defs><radialGradient id="ls-red"><stop stop-color="#fff9c9"/><stop offset=".2" stop-color="#ff2424"/><stop offset="1" stop-color="#ff002f" stop-opacity="0"/></radialGradient></defs>
       <g class="ls-spin" fill="#300b22" opacity=".82">
       <circle cx="450" cy="501" r="45" fill="none" stroke="#300b22" stroke-width="3"/>
