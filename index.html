@@ -25,6 +25,25 @@
 
 <body>
 
+<script>
+    document.addEventListener("click", async () => {
+
+        if (!document.fullscreenElement &&
+            document.documentElement.requestFullscreen) {
+
+            try {
+                await document.documentElement.requestFullscreen({
+                    navigationUI: "hide"
+                });
+            } catch (error) {
+                console.log("Plein écran indisponible");
+            }
+
+        }
+
+    }, { once: true });
+</script>
+
 <main class="app">
 
     <!-- FEUILLES ANIMÉES -->
